@@ -63,8 +63,8 @@ class OmpQuotaPolicyTests(unittest.TestCase):
             with self.subTest(profile=profile):
                 config = render(template, self.current, self.home)
                 self.assertTrue(config["retry"]["usageAwareFallback"])
-                self.assertEqual(config["retry"]["usageReservePct"], 10)
-                self.assertEqual(config["retry"]["usageReservePolicy"], "fail-closed")
+                self.assertEqual(config["retry"]["usageReservePct"], 5)
+                self.assertEqual(config["retry"]["usageReservePolicy"], "confirm")
                 self.assertEqual(config["codexResets"]["autoRedeem"], "no")
 
     def test_quota_guards_preserve_model_routing_and_retry_choices(self):

@@ -50,8 +50,8 @@
       "advisor" (dict "reviewInterval" 3)
       "retry" (dict
         "usageAwareFallback" true
-        "usageReservePct" 10
-        "usageReservePolicy" "fail-closed")
+        "usageReservePct" 5
+        "usageReservePolicy" "confirm")
       "codexResets" (dict "autoRedeem" "no")
       "telemetry" (dict "otlpExportEnabled" false)) -}}
 {{- toYaml $config | trim -}}

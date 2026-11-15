@@ -85,8 +85,8 @@
       "modelRoles" (dict "judge" "typesafe/jev-latest")
       "retry" (dict
         "usageAwareFallback" true
-        "usageReservePct" 10
-        "usageReservePolicy" "fail-closed"
+        "usageReservePct" 5
+        "usageReservePolicy" "confirm"
         "fallbackChains" (dict "judge" (list "opencode-go/glm-5.3-flash")))
       "codexResets" (dict "autoRedeem" "no")
       "find" (dict "enabled" "on")

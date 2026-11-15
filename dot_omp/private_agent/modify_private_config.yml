@@ -59,8 +59,8 @@
       "advisor" (dict "reviewInterval" 1)
       "retry" (dict
         "usageAwareFallback" true
-        "usageReservePct" 10
-        "usageReservePolicy" "fail-closed"
+        "usageReservePct" 5
+        "usageReservePolicy" "confirm"
         "fallbackChains" (dict
           "judge" (list "anthropic/claude-haiku-5-5")
           "default" (list "anthropic/claude-opus-5-5:high")
