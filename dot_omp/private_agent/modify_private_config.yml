@@ -113,7 +113,9 @@
           "openai-codex/gpt-6-astra"
           "openai-codex/gpt-6-luna"
           "openai-codex/gpt-6.1-sol"
-          "openai-codex/gpt-6.1-terra")
+          "openai-codex/gpt-6.1-terra"
+          "openai-codex/gpt-daybreak-blue-latest"
+          "anthropic/claude-mythos-5-2")
         "agentModelOverrides" (dict "scout" "@smol"))
       "dev" (dict "autoqa" false)
       "gc" (dict "stale" true)
