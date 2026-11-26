@@ -80,7 +80,7 @@ omp config get modelRoles
 
 | エージェント              | ロール             | 初期モデル                        |
 | ------------------------- | ------------------ | --------------------------------- |
-| `pstack-review-openai`    | `review_openai`    | `openai-codex/gpt-6-astra:high`   |
+| `pstack-review-openai`    | `review_openai`    | `openai-codex/gpt-6.2-astra:high` |
 | `pstack-review-anthropic` | `review_anthropic` | `anthropic/claude-fable-5-2:high` |
 
 1. OMP で `/model` を開き、**Roles** から変更するロールを選びます。

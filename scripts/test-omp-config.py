@@ -84,6 +84,20 @@ class OmpQuotaPolicyTests(unittest.TestCase):
                 self.assertEqual(config["codexResets"]["keepCredits"], 2)
                 self.assertEqual(render(template, config, self.home), config)
 
+    def test_default_profile_moves_replaced_codex_roles_to_successors(self):
+        self.current["modelRoles"] = {
+            "slow": "openai-codex/gpt-6-astra:xhigh",
+            "review": "openai-codex/gpt-6.1-sol",
+            "advisor": "openai-codex/gpt-6-luna:high",
+            "task": "anthropic/claude-haiku-5-5:low",
+        }
+        config = render(TEMPLATES["default"], self.current, self.home)
+        self.assertEqual(config["modelRoles"]["slow"], "openai-codex/gpt-6.2-astra:xhigh")
+        self.assertEqual(config["modelRoles"]["review"], "openai-codex/gpt-6.2-sol")
+        self.assertEqual(config["modelRoles"]["advisor"], "openai-codex/gpt-6-luna:high")
+        self.assertEqual(config["modelRoles"]["task"], "anthropic/claude-haiku-5-5:low")
+        self.assertEqual(render(TEMPLATES["default"], config, self.home), config)
+
 
 if __name__ == "__main__":
     unittest.main()
