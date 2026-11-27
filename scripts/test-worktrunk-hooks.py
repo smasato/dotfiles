@@ -12,7 +12,7 @@ CONFIG = ROOT / "dot_config/worktrunk/config.toml"
 
 
 class HookTests(unittest.TestCase):
-    def run_hook(self, hook, **variables):
+    def run_hook(self, hook, reveil_run="0", **variables):
         result = subprocess.run(
             ["wt", "--config", str(CONFIG), "hook", hook, "--dry-run",
              *(f"--{key.replace('_', '-')}={value}" for key, value in variables.items())],
@@ -32,7 +32,7 @@ class HookTests(unittest.TestCase):
             subprocess.run(["shellcheck", "-s", "sh", "-e", "SC2016,SC2050", "-"], input=command,
                            text=True, check=True, capture_output=True)
             subprocess.run(["/bin/sh", "-c", command], check=True,
-                           env=dict(os.environ, PATH=f"{root}:{os.environ['PATH']}"))
+                           env=dict(os.environ, PATH=f"{root}:{os.environ['PATH']}", REVEIL_RUN=reveil_run))
             return [json.loads(line) for line in log.read_text().splitlines()] if log.exists() else []
 
     def test_branch_quotes_and_metacharacters(self):
@@ -63,6 +63,14 @@ class HookTests(unittest.TestCase):
         path = "/tmp/o'reilly worktree"
         for hook, action in (("pre-remove", "capture"), ("post-remove", "queue-close")):
             self.assertEqual(self.run_hook(hook, worktree_path=path)[0][-2:], [action, path])
+
+    def test_reveil_run_worktrees_get_no_herdr_workspace(self):
+        path = "/tmp/run worktree"
+        self.assertEqual(self.run_hook("post-switch", reveil_run="1", worktree_path=path,
+                                       primary_worktree_path="/tmp/main", repo_path="/tmp/repo",
+                                       branch="omp/1-task", short_commit="abc1234"), [])
+        for hook in ("pre-remove", "post-remove"):
+            self.assertEqual(self.run_hook(hook, reveil_run="1", worktree_path=path), [])
 
 
 if __name__ == "__main__":

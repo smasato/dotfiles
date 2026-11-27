@@ -28,16 +28,18 @@ copy = "wt step copy-ignored --require-include"
 # tab 1, lazygit tab, yazi tab). post-switch rather than post-start so it also
 # fires when switching to an already-existing worktree, e.g. via the herdr
 # worktrunk plugin picker. The script itself skips workspaces that are already
-# laid out. Skip the primary worktree; ignore failure when the server is not
-# running.
+# laid out. Skip the primary worktree and worktrees reveil makes for its runs
+# (REVEIL_RUN=1): those run in a Tern tab and need no Herdr workspace. Ignore
+# failure when the server is not running.
 # A detached worktree uses its short commit SHA as the workspace label.
-herdr = "[ {{ worktree_path }} = {{ primary_worktree_path }} ] || bash ~/.config/herdr/scripts/worktree-open.sh {{ repo_path }} {{ worktree_path }} {% if branch %}{{ branch }}{% else %}{{ short_commit }}{% endif %} || true"
+herdr = '[ "${REVEIL_RUN:-0}" = 1 ] || [ {{ worktree_path }} = {{ primary_worktree_path }} ] || bash ~/.config/herdr/scripts/worktree-open.sh {{ repo_path }} {{ worktree_path }} {% if branch %}{{ branch }}{% else %}{{ short_commit }}{% endif %} || true'
 
 [pre-remove]
 # Capture the workspace and terminal identities while the checkout still exists.
-herdr = "bash ~/.config/herdr/scripts/worktree-close.sh capture {{ worktree_path }} || true"
+# A reveil run's worktree has no workspace to close.
+herdr = '[ "${REVEIL_RUN:-0}" = 1 ] || bash ~/.config/herdr/scripts/worktree-close.sh capture {{ worktree_path }} || true'
 
 [post-remove]
 # Queue the captured identity in pueue's process group. The worker rechecks the
 # socket, workspace, terminals, and checkout absence before closing anything.
-herdr = "bash ~/.config/herdr/scripts/worktree-close.sh queue-close {{ worktree_path }} || true"
+herdr = '[ "${REVEIL_RUN:-0}" = 1 ] || bash ~/.config/herdr/scripts/worktree-close.sh queue-close {{ worktree_path }} || true'
