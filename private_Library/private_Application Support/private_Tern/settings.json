@@ -3,13 +3,35 @@
   "copy_on_select": true,
   "link_target": "Browser",
   "layout": "Rail",
-  "status_bar": true,
+  "widgets": [
+    {
+      "id": "cwd"
+    },
+    {
+      "id": "git"
+    },
+    {
+      "id": "run"
+    },
+    {
+      "id": "spacer"
+    },
+    {
+      "id": "lines"
+    },
+    {
+      "id": "size"
+    },
+    {
+      "id": "status"
+    }
+  ],
   "tmux_status": false,
   "material": "Glass",
   "opacity": 65,
   "blur": 24,
   "keep_composer_open": true,
-  "file_tree": {
-    "open": true
+  "agents": {
+    "auto_acp": true
   }
 }
