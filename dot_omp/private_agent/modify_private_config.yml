@@ -34,16 +34,28 @@
 {{- if .chezmoi.stdin -}}
 {{-   $config = mergeOverwrite $config (fromYaml .chezmoi.stdin) -}}
 {{- end -}}
-{{- /* 置き換え済みの Codex モデルを指す既存 role は後継へ移す（thinking 指定は維持） */ -}}
+{{- /* 置き換え済みの Codex モデルを指す既存 role と fallback は後継へ移す（thinking 指定は維持） */ -}}
 {{- $successors := dict
       "openai-codex/gpt-6-astra" "openai-codex/gpt-6.2-astra"
       "openai-codex/gpt-6.1-sol" "openai-codex/gpt-6.2-sol"
+      "openai-codex/gpt-daybreak-blue-latest" "openai-codex/gpt-6.2-astra"
 -}}
 {{- range $role, $model := $config.modelRoles -}}
 {{-   $id := (splitn ":" 2 $model)._0 -}}
 {{-   if hasKey $successors $id -}}
 {{-     $_ := set $config.modelRoles $role (print (get $successors $id) (trimPrefix $id $model)) -}}
 {{-   end -}}
+{{- end -}}
+{{- range $role, $chain := dig "retry" "fallbackChains" dict $config -}}
+{{-   $migrated := list -}}
+{{-   range $model := $chain -}}
+{{-     $id := (splitn ":" 2 $model)._0 -}}
+{{-     if hasKey $successors $id -}}
+{{-       $model = print (get $successors $id) (trimPrefix $id $model) -}}
+{{-     end -}}
+{{-     $migrated = append $migrated $model -}}
+{{-   end -}}
+{{-   $_ := set $config.retry.fallbackChains $role $migrated -}}
 {{- end -}}
 {{- /* chezmoi で強制する設定 */ -}}
 {{- $enforced := dict
@@ -52,7 +64,6 @@
         "openai-codex/gpt-6-luna"
         "openai-codex/gpt-6.2-sol"
         "openai-codex/gpt-6.1-terra"
-        "openai-codex/gpt-daybreak-blue-latest"
         "devin/swe-2"
         "devin/deepseek-v4-1-flash"
         "devin/glm-5-3-flash-1m"
@@ -125,7 +136,6 @@
           "openai-codex/gpt-6-luna"
           "openai-codex/gpt-6.2-sol"
           "openai-codex/gpt-6.1-terra"
-          "openai-codex/gpt-daybreak-blue-latest"
           "anthropic/claude-mythos-5-2")
         "agentModelOverrides" (dict "scout" "@smol"))
       "dev" (dict "autoqa" false)

@@ -48,6 +48,7 @@
 {{- $_ = set $config "enabledModels" (concat (get $config "enabledModels" | default list) (get $defaults "enabledModels") | uniq) -}}
 {{- $config = mergeOverwrite $config (dict
       "advisor" (dict "reviewInterval" 3)
+      "modelRoles" (dict "security_openai" "openai-codex/gpt-daybreak-blue-latest:medium")
       "retry" (dict
         "usageAwareFallback" true
         "usageReservePct" 5
