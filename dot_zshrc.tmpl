@@ -183,3 +183,5 @@ if command -v wt >/dev/null 2>&1; then eval "$(command wt config shell init zsh)
 
 # Require branch-local changes, integrated content, and a safe PR state.
 alias wt-prune='wt safe-prune --'
+
+if command -v reveil >/dev/null 2>&1; then eval "$(command reveil completion zsh)"; fi
