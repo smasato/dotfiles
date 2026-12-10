@@ -76,7 +76,8 @@
         "anthropic/claude-haiku-5-5"
         "anthropic/claude-fable-5-2"
         "anthropic/claude-mythos-5-2"
-        "amazon-bedrock/*")
+        "amazon-bedrock/*"
+        "google-ai-ultra/*")
       "modelRoles" (dict "judge" "typesafe/jev-1.14.0")
       "cycleOrder" (list "smol" "default" "slow")
       "advisor" (dict "reviewInterval" 1)
