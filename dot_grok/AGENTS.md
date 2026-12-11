@@ -7,7 +7,7 @@
   - normal multi-step work → `general-purpose-sonnet` or parent `grok-4.6`
   - design / hard debug / deep review → parent session or `deep-reviewer` on `grok-4.6`
 - Worktrees: use the `wt-worktree-ops` skill (`wt`). Do not use Grok `/new` worktrees.
-- Long commands (≥ ~2 min): enqueue with the `pueue` skill.
+- Long commands (≥ ~2 min): enqueue with `pueue add --label "<description>" -- <command>`; check with `pueue status` and `pueue log <id>`.
 - `ugrep` is installed: use it for compressed files / archives (`-z`), fuzzy matching (`-Z`), boolean queries (`-%`), hexdump / binary search (`-X`).
 - `ast-grep` (`sg`) is installed: structural code search and same-shape rewrites across files (`--pattern ... --rewrite ...`) instead of grep / sed.
 - `ghq` is installed: clone with `ghq get <url>` (lands under `~/dev/src/<host>/<owner>/<repo>`).

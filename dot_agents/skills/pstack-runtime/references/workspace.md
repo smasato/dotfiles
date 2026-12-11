@@ -20,6 +20,6 @@ The watcher and store use Bun with locked dependencies installed during dotfiles
 
 ## Long-running commands and external services
 
-Use the `pueue` skill for shell commands expected to take minutes. Retain task IDs and inspect exit status and logs. A queued command does not grant permission or provide autonomous model turns.
+Run shell commands expected to take minutes with `pueue add --label "<description>" -- <command>`. Retain task IDs and inspect exit status and logs with `pueue status` and `pueue log <id>`. A queued command does not grant permission or provide autonomous model turns.
 
 The Bot UI skill is a client for an existing webhook service. It does not create a scheduler or supply host-specific continuation capabilities.

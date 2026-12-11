@@ -38,7 +38,7 @@
 
 ### 2.7 Long-Running Commands
 
-- Any non-interactive command expected to take roughly 2 minutes or more (builds, downloads, batch jobs, full test suites) MUST be enqueued via the pueue skill instead of `run_in_background`, so it survives the session and its logs are collected.
+- Any non-interactive command expected to take roughly 2 minutes or more (builds, downloads, batch jobs, full test suites) MUST be enqueued with `pueue add --label "<short description>" -- <command>` instead of `run_in_background`, so it survives the session and its logs are collected. Check it with `pueue status` and `pueue log <id>`.
 
 ### 2.8 Local Tools
 

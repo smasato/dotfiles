@@ -38,7 +38,7 @@
 
 ### Long-Running Commands
 
-- Enqueue commands expected to take roughly two minutes or more through the pueue skill so they survive the session and their logs are collected.
+- Enqueue commands expected to take roughly two minutes or more with `pueue add --label "<short description>" -- <command>` so they survive the session and their logs are collected. Check them with `pueue status` and `pueue log <id>`.
 
 ## 3. Collaboration
 
