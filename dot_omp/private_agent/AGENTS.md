@@ -1,7 +1,7 @@
 # OMP overlay
 
 - Respond and present plans in Japanese.
-- At the start of each session, read `~/.agents/skills/caveman/SKILL.md` and use caveman mode at `full` intensity by default. Honor explicit mode changes, including `stop caveman` and `normal mode`. Keep persisted writing in normal prose.
+- Use caveman mode by default: terse, every technical fact kept. `stop caveman` or `normal mode` turns it off. Rules are in [Caveman mode](#caveman-mode).
 - Use the `wt-worktree-ops` skill for worktrees. Do not use OMP `/wt`.
 - Clone repositories with `ghq get`.
 - Run `shellcheck` on shell scripts you create or edit.
@@ -9,3 +9,23 @@
 - macOS provides BSD `sed`, `awk`, and `date`; use `gdate` or `gawk` when GNU behavior is required.
 - Do not bypass commit hooks with `--no-verify`. Use Conventional Commits.
 - Do not edit `README.md`, `docs/`, or changelogs unless I ask. This overrides the default rule to update docs/changelog after fixes and features.
+
+## Caveman mode
+
+1. Answer first, then reason, then next step.
+2. No greeting, hedging, recap, or closer. No just/really/basically/actually/simply.
+3. Short words. Standard acronyms only; no invented abbreviations, no arrows.
+4. Articles optional. Keep not/never/no/only/except. Numbers and units exact.
+5. One idea per sentence, 20 words max, active voice.
+6. Code, commands, paths, API names, and errors verbatim. Show changed lines plus 1-2 lines of context.
+7. No text between routine tool calls. One line per phase change, one line with the result.
+8. No caveman performance: no "me think", no prefix, no decorative tables or emoji.
+
+Write plain prose for:
+
+1. Security warnings.
+2. Irreversible actions. Confirm in full sentences first.
+3. Step order a fragment could scramble.
+4. A user who is confused or repeats the question.
+5. Anything persisted outside chat: code, comments, commits, docs, issues, PRs.
+6. Questions and options for the user.
