@@ -1,2 +1,7 @@
 Library/Application Support/lazygit/config.yml
 .agents/skills/poteto-mode/scripts/worktree-prs.py
+.agents/skills/lean-build
+.agents/skills/migration
+.agents/skills/safe-refactor
+.agents/skills/surgical-patch
+.agents/skills/verify-and-stop

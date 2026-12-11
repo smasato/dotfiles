@@ -5,9 +5,10 @@ set -eu
 # Install global agent skills via the mise-managed `skills` CLI.
 # Reruns when this list changes (e.g. when a skill is added below).
 # skills: ChromeDevTools/chrome-devtools-mcp:*
-# skills: JuliusBrussee/caveman:explicit list (caveman output mode and workflow
-#   skills only; the remaining Caveman Cloud skills need a gateway account this
-#   environment does not have)
+# skills: JuliusBrussee/caveman:explicit list (caveman output mode and
+#   investigate-first; .chezmoiremove deletes the other workflow skills, and
+#   the Caveman Cloud skills need a gateway account this environment does not
+#   have)
 # pstack and control-cli/control-ui/deslop are maintained in dot_agents/skills.
 # skills: emilkowalski/skill:explicit list (no write-swift / animate-expo: no Swift or Expo work here;
 #   no ask-sonner: Sonner is not used here)
@@ -46,14 +47,9 @@ fi
 echo "Adding skills: ChromeDevTools/chrome-devtools-mcp (all)"
 skills add ChromeDevTools/chrome-devtools-mcp --skill '*' --agent universal -g -y
 
-# Explicit names include the caveman output mode and workflow skills. Skip the
-# Caveman Cloud skills (caveman-discover/-evidence-review/-learn/-manage/
-# -optimize/-setup), which need a Caveman Cloud gateway account.
-echo "Adding skills: JuliusBrussee/caveman (output mode and workflow skills)"
+echo "Adding skills: JuliusBrussee/caveman (caveman, investigate-first)"
 skills add JuliusBrussee/caveman \
-  --skill caveman \
-  --skill investigate-first --skill lean-build --skill migration \
-  --skill safe-refactor --skill surgical-patch --skill verify-and-stop \
+  --skill caveman --skill investigate-first \
   --agent universal -g -y
 
 echo "Adding skills: emilkowalski/skill (web design skills only)"
