@@ -1,6 +1,6 @@
 ---
 name: wt-worktree-ops
-description: Create, switch, list, merge, and remove git worktrees through the wt (worktrunk) CLI. Use before creating, switching to, merging, or removing a worktree, and in place of `git worktree add` / `git worktree remove` / `git branch -d`.
+description: Git worktree operations through the wt (worktrunk) CLI, in place of `git worktree add` / `git worktree remove` / `git branch -d`. Covers the command mapping, existing remote branches, merge, removal, and inspection.
 ---
 
 # Worktree operations via wt (worktrunk)
