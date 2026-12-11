@@ -2,7 +2,6 @@
 
 ## create-pr スキル
 
-- 対話セッションで create-pr スキルを使うとき、`PULL_REQUEST.md` をユーザーに見せて「作成する／修正する」を確認する手順を飛ばしていないか。
 - `PULL_REQUEST.md` を `git add -A` で巻き込んでいないか。PR 作成後に削除したか。
 
 # 指摘しないこと
