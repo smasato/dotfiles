@@ -1,11 +1,11 @@
 ---
 name: typescript-best-practices
-description: TypeScript best practices. Use when reading or editing any .ts or .tsx file.
+description: TypeScript rules for unions, branded types, casts, narrowing, exhaustiveness, and boundary validation. Use when adding or changing types, function signatures, casts, or parsing of external data in .ts or .tsx files.
 ---
 
 # TypeScript best practices
 
-Read [principle-type-system-discipline](../principle-type-system-discipline/SKILL.md) before applying these TypeScript-specific rules.
+The table is self-contained. For the reasoning behind a rule, see [principle-type-system-discipline](../principle-type-system-discipline/SKILL.md).
 
 | Rule                  | Summary                                                                                                                                                                                                                      |
 | --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
