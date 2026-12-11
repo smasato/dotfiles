@@ -26,6 +26,7 @@
       "id": "status"
     }
   ],
+  "widgets_hidden": true,
   "tmux_status": false,
   "material": "Glass",
   "opacity": 65,
