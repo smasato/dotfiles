@@ -7,6 +7,11 @@
 {{-   $_ = set $context.chezmoi "stdin" (include $basePath) -}}
 {{- end -}}
 {{- $config := fromYaml (includeTemplate "dot_omp/private_agent/modify_private_config.yml" $context) -}}
+{{- /* 通常プロファイルの承認キーは継承せず、このプロファイルでの選択を維持する。 */ -}}
+{{- $_ = unset $config.tools "approvalKeys" -}}
+{{- if not $config.tools -}}
+{{-   $_ = unset $config "tools" -}}
+{{- end -}}
 {{- $defaults := dict
       "enabledModels" (list
         "devin/glm-5-3-1m"
@@ -53,6 +58,8 @@
         "usageAwareFallback" true
         "usageReservePct" 5
         "usageReservePolicy" "confirm")
-      "codexResets" (dict "autoRedeem" "no")
+      "codexResets" (dict "autoRedeem5h" "no" "autoRedeemWeekly" "no" "expirySalvage" false)
+      "input" (dict "confirmClear" "double" "confirmExit" "double")
       "telemetry" (dict "otlpExportEnabled" false)) -}}
+{{- $_ = unset $config.codexResets "autoRedeem" -}}
 {{- toYaml $config | trim -}}

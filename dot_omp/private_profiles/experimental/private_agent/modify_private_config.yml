@@ -89,7 +89,8 @@
         "usageReservePct" 5
         "usageReservePolicy" "confirm"
         "fallbackChains" (dict "judge" (list "opencode-go/glm-5.3-flash")))
-      "codexResets" (dict "autoRedeem" "no")
+      "codexResets" (dict "autoRedeem5h" "no" "autoRedeemWeekly" "no" "expirySalvage" false)
+      "input" (dict "confirmClear" "double" "confirmExit" "double")
       "find" (dict "enabled" "on")
       "astGrep" (dict "enabled" true)
       "github" (dict "enabled" true)
@@ -119,4 +120,5 @@
       "telemetry" (dict "otlpExportEnabled" false)
 -}}
 {{- $config = mergeOverwrite $config $enforced -}}
+{{- $_ := unset $config.codexResets "autoRedeem" -}}
 {{- toYaml $config | trim -}}

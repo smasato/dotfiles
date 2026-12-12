@@ -94,7 +94,9 @@
           "advisor" (list "anthropic/claude-opus-5-5:medium")
           "review" (list "anthropic/claude-opus-5-5:high")
           "slow" (list "anthropic/claude-fable-5-2:high")))
-      "codexResets" (dict "autoRedeem" "no")
+      "codexResets" (dict "autoRedeem5h" "no" "autoRedeemWeekly" "no" "expirySalvage" false)
+      "input" (dict "confirmClear" "double" "confirmExit" "double")
+      "tools" (dict "approvalKeys" "strict")
       "tier" (dict
         "openai" "ultrafast"
         "subagent" "ultrafast"
@@ -115,7 +117,7 @@
       "statusLine" (dict
         "preset" "custom"
         "leftSegments" (list "model" "mode" "path" "git" "pr")
-        "rightSegments" (list "context_pct" "cost" "session_name")
+        "rightSegments" (list "context_pct" "cache_hit" "usage" "cost" "session_name")
         "transparent" true)
       "terminal" (dict "showProgress" true)
       "display" (dict
@@ -145,4 +147,5 @@
       "telemetry" (dict "otlpExportEnabled" false)
 -}}
 {{- $config = mergeOverwrite $config $enforced -}}
+{{- $_ := unset $config.codexResets "autoRedeem" -}}
 {{- toYaml $config | trim -}}

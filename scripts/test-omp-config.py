@@ -1,4 +1,4 @@
-"""Verify OMP quota guards survive existing per-profile settings."""
+"""Verify OMP quota and input policies across profiles."""
 
 from pathlib import Path
 import json
@@ -52,7 +52,14 @@ class OmpQuotaPolicyTests(unittest.TestCase):
                 "modelFallback": False,
                 "fallbackChains": {"default": ["openai-codex/gpt-6-luna"]},
             },
-            "codexResets": {"autoRedeem": "yes", "keepCredits": 2},
+            "codexResets": {
+                "autoRedeem": "yes",
+                "autoRedeem5h": "yes",
+                "autoRedeemWeekly": "yes",
+                "expirySalvage": True,
+                "keepCredits": 2,
+            },
+            "input": {"confirmClear": "off", "confirmExit": "off"},
         }
         base = self.home / ".omp" / "agent" / "config.yml"
         base.parent.mkdir(parents=True)
@@ -65,7 +72,26 @@ class OmpQuotaPolicyTests(unittest.TestCase):
                 self.assertTrue(config["retry"]["usageAwareFallback"])
                 self.assertEqual(config["retry"]["usageReservePct"], 5)
                 self.assertEqual(config["retry"]["usageReservePolicy"], "confirm")
-                self.assertEqual(config["codexResets"]["autoRedeem"], "no")
+                resets = config["codexResets"]
+                self.assertNotIn("autoRedeem", resets)
+                self.assertEqual(resets["autoRedeem5h"], "no")
+                self.assertEqual(resets["autoRedeemWeekly"], "no")
+                self.assertIs(resets["expirySalvage"], False)
+
+    def test_input_guards_and_profile_specific_approval_keys(self):
+        for profile, template in TEMPLATES.items():
+            for keys in (None, "default", "strict"):
+                with self.subTest(profile=profile, keys=keys):
+                    current = self.current.copy()
+                    if keys:
+                        current["tools"] = {"approvalKeys": keys}
+                    config = render(template, current, self.home)
+                    self.assertEqual(config["input"]["confirmClear"], "double")
+                    self.assertEqual(config["input"]["confirmExit"], "double")
+                    self.assertEqual(
+                        config.get("tools", {}).get("approvalKeys"),
+                        "strict" if profile == "default" else keys,
+                    )
 
     def test_quota_guards_preserve_model_routing_and_retry_choices(self):
         for profile, template in TEMPLATES.items():
