@@ -42,8 +42,7 @@
           "sonic" "@smol"
           "task" "@task"
           "reviewer" "@review"
-          "security-reviewer" "@slow"
-          "browser-verifier" "@vision")
+          "security-reviewer" "@slow")
         "agentAdvisor" (dict
           "scout" "off"
           "sonic" "off"
@@ -61,8 +60,10 @@
 {{- if .chezmoi.stdin -}}
 {{-   $config = mergeOverwrite $config (fromYaml .chezmoi.stdin) -}}
 {{- end -}}
-{{- /* 削除済みの check-runner エージェントへの割り当てを既存プロファイルから取り除く */ -}}
-{{- $_ := unset (dig "task" "agentModelOverrides" dict $config) "check-runner" -}}
+{{- /* 既存プロファイルから削除済みエージェントのモデル割り当てを取り除く。 */ -}}
+{{- $overrides := dig "task" "agentModelOverrides" dict $config -}}
+{{- $_ := unset $overrides "check-runner" -}}
+{{- $_ = unset $overrides "browser-verifier" -}}
 {{- /* 既存プロファイルにもサブスクリプション用モデルを追加し、モデル割り当ては維持する。 */ -}}
 {{- $subscriptionModels := list
       "openai-codex/gpt-5.6-sol"
