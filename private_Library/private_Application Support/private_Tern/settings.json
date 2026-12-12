@@ -1,8 +1,18 @@
 {
   "theme": "Dark",
   "copy_on_select": true,
+  "cursor": {
+    "smooth_blink": true
+  },
+  "bell_ripple": true,
   "link_target": "Browser",
   "layout": "Rail",
+  "font_family": "UDEV Gothic NF",
+  "code_font": "UDEV Gothic NF",
+  "tabs": "Vertical",
+  "global_tab_numbers": true,
+  "system_traffic_lights": false,
+  "unfocused_dim": 0,
   "widgets": [
     {
       "id": "cwd"
@@ -17,21 +27,31 @@
       "id": "spacer"
     },
     {
-      "id": "lines"
+      "id": "agents"
     },
     {
-      "id": "size"
+      "id": "usage:anthropic",
+      "style": "bar"
+    },
+    {
+      "id": "usage:openai-codex",
+      "style": "bar"
+    },
+    {
+      "id": "spacer"
     },
     {
       "id": "status"
     }
   ],
-  "widgets_hidden": true,
   "tmux_status": false,
   "material": "Glass",
   "opacity": 65,
   "blur": 24,
   "keep_composer_open": true,
+  "chat_width": "Wide",
+  "crash_reports": false,
+  "msaa": "2x",
   "agents": {
     "auto_acp": true
   }
