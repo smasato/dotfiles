@@ -7,10 +7,21 @@
 {{-   $_ = set $context.chezmoi "stdin" (include $basePath) -}}
 {{- end -}}
 {{- $config := fromYaml (includeTemplate "dot_omp/private_agent/modify_private_config.yml" $context) -}}
-{{- /* 通常プロファイルの承認キーは継承せず、このプロファイルでの選択を維持する。 */ -}}
-{{- $_ = unset $config.tools "approvalKeys" -}}
-{{- if not $config.tools -}}
-{{-   $_ = unset $config "tools" -}}
+{{- /* 通常プロファイル専用の設定は継承せず、後段で security の既存値を取り込む。 */ -}}
+{{- $defaultOnly := dict
+      "tools" "approvalKeys"
+      "session" "worktreeScope"
+      "bash" "gitGuard"
+      "input" "confirmInterrupt"
+      "images" "questionRouting"
+      "display" "toolActivity"
+      "task" "maxIdleAgents" -}}
+{{- range $section, $key := $defaultOnly -}}
+{{-   $settings := get $config $section -}}
+{{-   $_ = unset $settings $key -}}
+{{-   if not $settings -}}
+{{-     $_ = unset $config $section -}}
+{{-   end -}}
 {{- end -}}
 {{- $defaults := dict
       "enabledModels" (list

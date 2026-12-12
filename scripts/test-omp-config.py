@@ -1,4 +1,4 @@
-"""Verify OMP quota and input policies across profiles."""
+"""Verify shared and profile-specific OMP settings."""
 
 from pathlib import Path
 import json
@@ -92,6 +92,30 @@ class OmpQuotaPolicyTests(unittest.TestCase):
                         config.get("tools", {}).get("approvalKeys"),
                         "strict" if profile == "default" else keys,
                     )
+
+    def test_default_settings_do_not_leak_into_other_profiles(self):
+        settings = [
+            ("session", "worktreeScope", "directory", "repo"),
+            ("bash", "gitGuard", True, False),
+            ("input", "confirmInterrupt", True, False),
+            ("task", "maxIdleAgents", 8, 4),
+            ("images", "questionRouting", "active", "auto"),
+            ("display", "toolActivity", "concise", "hidden"),
+        ]
+        existing = {section: {key: other} for section, key, _, other in settings}
+        default = render(TEMPLATES["default"], existing, self.home)
+        (self.home / ".omp/agent/config.yml").write_text(json.dumps(default))
+        for section, key, expected, _ in settings:
+            self.assertEqual(default[section][key], expected)
+        for profile in ("security", "experimental"):
+            for current in ({}, existing):
+                with self.subTest(profile=profile, current=current):
+                    config = render(TEMPLATES[profile], current, self.home)
+                    for section, key, _, other in settings:
+                        if current:
+                            self.assertEqual(config[section][key], other)
+                        else:
+                            self.assertNotIn(key, config.get(section, {}))
 
     def test_quota_guards_preserve_model_routing_and_retry_choices(self):
         for profile, template in TEMPLATES.items():

@@ -95,7 +95,10 @@
           "review" (list "anthropic/claude-opus-5-5:high")
           "slow" (list "anthropic/claude-fable-5-2:high")))
       "codexResets" (dict "autoRedeem5h" "no" "autoRedeemWeekly" "no" "expirySalvage" false)
-      "input" (dict "confirmClear" "double" "confirmExit" "double")
+      "session" (dict "worktreeScope" "directory")
+      "bash" (dict "gitGuard" true)
+      "input" (dict "confirmClear" "double" "confirmExit" "double" "confirmInterrupt" true)
+      "images" (dict "questionRouting" "active")
       "tools" (dict "approvalKeys" "strict")
       "tier" (dict
         "openai" "ultrafast"
@@ -121,6 +124,7 @@
         "transparent" true)
       "terminal" (dict "showProgress" true)
       "display" (dict
+        "toolActivity" "concise"
         "cacheMissMarker" true
         "showTokenUsage" true
         "showTurnTime" true
@@ -128,6 +132,7 @@
         "subagentLivePreview" true)
       "task" (dict
         "maxConcurrency" 8
+        "maxIdleAgents" 8
         "enableLsp" true
         "enableEffort" true
         "maxRuntimeMs" 0
