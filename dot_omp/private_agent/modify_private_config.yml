@@ -5,14 +5,14 @@
       "setupVersion" 2
       "modelRoles" (dict
         "default" "anthropic/claude-fable-5-2:medium"
-        "advisor" "openai-codex/gpt-6.2-astra:high"
+        "advisor" "openai-codex/gpt-6.3-astra:high"
         "smol" "anthropic/claude-opus-5-5:medium"
         "tiny" "anthropic/claude-haiku-5-5:auto"
         "task" "anthropic/claude-fable-5-2:medium"
         "plan" "anthropic/claude-fable-5-2:high"
-        "slow" "openai-codex/gpt-6.2-astra:xhigh"
-        "review" "openai-codex/gpt-6.2-astra:high"
-        "review_openai" "openai-codex/gpt-6.2-astra:high"
+        "slow" "openai-codex/gpt-6.3-astra:xhigh"
+        "review" "openai-codex/gpt-6.3-astra:high"
+        "review_openai" "openai-codex/gpt-6.3-astra:high"
         "review_anthropic" "anthropic/claude-fable-5-2:high")
       "advisor" (dict "enabled" true)
       "task" (dict
@@ -36,9 +36,10 @@
 {{- end -}}
 {{- /* 置き換え済みの Codex モデルを指す既存 role と fallback は後継へ移す（thinking 指定は維持） */ -}}
 {{- $successors := dict
-      "openai-codex/gpt-6-astra" "openai-codex/gpt-6.2-astra"
+      "openai-codex/gpt-6-astra" "openai-codex/gpt-6.3-astra"
+      "openai-codex/gpt-6.2-astra" "openai-codex/gpt-6.3-astra"
       "openai-codex/gpt-6.1-sol" "openai-codex/gpt-6.2-sol"
-      "openai-codex/gpt-daybreak-blue-latest" "openai-codex/gpt-6.2-astra"
+      "openai-codex/gpt-daybreak-blue-latest" "openai-codex/gpt-6.3-astra"
 -}}
 {{- range $role, $model := $config.modelRoles -}}
 {{-   $id := (splitn ":" 2 $model)._0 -}}
@@ -60,7 +61,7 @@
 {{- /* chezmoi で強制する設定 */ -}}
 {{- $enforced := dict
       "enabledModels" (list
-        "openai-codex/gpt-6.2-astra"
+        "openai-codex/gpt-6.3-astra"
         "openai-codex/gpt-6-luna"
         "openai-codex/gpt-6.2-sol"
         "openai-codex/gpt-6.1-terra"
@@ -133,7 +134,7 @@
         "perCallModelAllow" (list
           "anthropic/claude-sonnet-5-5"
           "anthropic/claude-haiku-5-5"
-          "openai-codex/gpt-6.2-astra"
+          "openai-codex/gpt-6.3-astra"
           "openai-codex/gpt-6-luna"
           "openai-codex/gpt-6.2-sol"
           "openai-codex/gpt-6.1-terra"

@@ -92,7 +92,7 @@ class OmpQuotaPolicyTests(unittest.TestCase):
             "task": "anthropic/claude-haiku-5-5:low",
         }
         config = render(TEMPLATES["default"], self.current, self.home)
-        self.assertEqual(config["modelRoles"]["slow"], "openai-codex/gpt-6.2-astra:xhigh")
+        self.assertEqual(config["modelRoles"]["slow"], "openai-codex/gpt-6.3-astra:xhigh")
         self.assertEqual(config["modelRoles"]["review"], "openai-codex/gpt-6.2-sol")
         self.assertEqual(config["modelRoles"]["advisor"], "openai-codex/gpt-6-luna:high")
         self.assertEqual(config["modelRoles"]["task"], "anthropic/claude-haiku-5-5:low")
