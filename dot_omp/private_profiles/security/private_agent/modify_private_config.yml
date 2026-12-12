@@ -70,7 +70,9 @@
         "usageReservePct" 5
         "usageReservePolicy" "confirm")
       "codexResets" (dict "autoRedeem5h" "no" "autoRedeemWeekly" "no" "expirySalvage" false)
+      "claudeResets" (dict "autoRedeem5h" "no" "autoRedeemWeekly" "no" "autoRedeemFable" "no")
       "input" (dict "confirmClear" "double" "confirmExit" "double")
       "telemetry" (dict "otlpExportEnabled" false)) -}}
 {{- $_ = unset $config.codexResets "autoRedeem" -}}
+{{- $_ = unset $config.claudeResets "autoRedeem" -}}
 {{- toYaml $config | trim -}}

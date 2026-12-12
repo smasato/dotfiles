@@ -59,6 +59,12 @@ class OmpQuotaPolicyTests(unittest.TestCase):
                 "expirySalvage": True,
                 "keepCredits": 2,
             },
+            "claudeResets": {
+                "autoRedeem": "yes",
+                "autoRedeem5h": "yes",
+                "autoRedeemWeekly": "yes",
+                "autoRedeemFable": "yes",
+            },
             "input": {"confirmClear": "off", "confirmExit": "off"},
         }
         base = self.home / ".omp" / "agent" / "config.yml"
@@ -77,6 +83,15 @@ class OmpQuotaPolicyTests(unittest.TestCase):
                 self.assertEqual(resets["autoRedeem5h"], "no")
                 self.assertEqual(resets["autoRedeemWeekly"], "no")
                 self.assertIs(resets["expirySalvage"], False)
+
+    def test_claude_resets_require_manual_redemption(self):
+        for profile, template in TEMPLATES.items():
+            for current in ({}, self.current):
+                with self.subTest(profile=profile, existing=bool(current)):
+                    resets = render(template, current, self.home)["claudeResets"]
+                    self.assertNotIn("autoRedeem", resets)
+                    for key in ("autoRedeem5h", "autoRedeemWeekly", "autoRedeemFable"):
+                        self.assertEqual(resets[key], "no")
 
     def test_input_guards_and_profile_specific_approval_keys(self):
         for profile, template in TEMPLATES.items():

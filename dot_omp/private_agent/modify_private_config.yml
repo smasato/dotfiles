@@ -95,6 +95,7 @@
           "review" (list "anthropic/claude-opus-5-5:high")
           "slow" (list "anthropic/claude-fable-5-2:high")))
       "codexResets" (dict "autoRedeem5h" "no" "autoRedeemWeekly" "no" "expirySalvage" false)
+      "claudeResets" (dict "autoRedeem5h" "no" "autoRedeemWeekly" "no" "autoRedeemFable" "no")
       "session" (dict "worktreeScope" "directory")
       "bash" (dict "gitGuard" true)
       "input" (dict "confirmClear" "double" "confirmExit" "double" "confirmInterrupt" true)
@@ -153,4 +154,5 @@
 -}}
 {{- $config = mergeOverwrite $config $enforced -}}
 {{- $_ := unset $config.codexResets "autoRedeem" -}}
+{{- $_ = unset $config.claudeResets "autoRedeem" -}}
 {{- toYaml $config | trim -}}
