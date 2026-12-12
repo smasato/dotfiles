@@ -32,7 +32,7 @@ SessionEnd とラッパーの終了処理が枠とアカウントtokenを消し�
 通常の実行中表示には期限を付けないため、長いターンや待機中でも消えない。
 更新した SessionStart / Stop と新しい SessionEnd hook は各 CODEX_HOME の `/hooks` で trust し直す必要がある。
 他のhookの登録順は維持する。[Codexの非同期hook仕様](https://learn.chatgpt.com/docs/hooks#run-hooks-in-the-background)。
-Claude/Codex/Grok の独自行にも `machine` を含め、複数マシン接続時に実行先を確認できるようにしている。
+Claude/Codex の独自行にも `machine` を含め、複数マシン接続時に実行先を確認できるようにしている。
 
 ### 選択時の自動コピー
 

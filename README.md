@@ -41,14 +41,14 @@ commands to use that checkout.
 
 ## Configuration
 
-| Area              | Source                                                                                                     |
-| ----------------- | ---------------------------------------------------------------------------------------------------------- |
-| Homebrew packages | [`.chezmoidata/packages.yaml`](.chezmoidata/packages.yaml)                                                 |
-| CLI tools         | [`dot_config/mise/config.toml.tmpl`](dot_config/mise/config.toml.tmpl)                                     |
-| Shell             | [`dot_zshrc.tmpl`](dot_zshrc.tmpl), [`dot_zprofile.tmpl`](dot_zprofile.tmpl)                               |
-| Applications      | [`dot_config/`](dot_config/)                                                                               |
-| Setup scripts     | [`.chezmoiscripts/`](.chezmoiscripts/)                                                                     |
-| AI agents         | [`dot_claude/`](dot_claude/), [`dot_codex/`](dot_codex/), [`dot_grok/`](dot_grok/), [`dot_omp/`](dot_omp/) |
+| Area              | Source                                                                           |
+| ----------------- | -------------------------------------------------------------------------------- |
+| Homebrew packages | [`.chezmoidata/packages.yaml`](.chezmoidata/packages.yaml)                       |
+| CLI tools         | [`dot_config/mise/config.toml.tmpl`](dot_config/mise/config.toml.tmpl)           |
+| Shell             | [`dot_zshrc.tmpl`](dot_zshrc.tmpl), [`dot_zprofile.tmpl`](dot_zprofile.tmpl)     |
+| Applications      | [`dot_config/`](dot_config/)                                                     |
+| Setup scripts     | [`.chezmoiscripts/`](.chezmoiscripts/)                                           |
+| AI agents         | [`dot_claude/`](dot_claude/), [`dot_codex/`](dot_codex/), [`dot_omp/`](dot_omp/) |
 
 Setup installs mise at `~/.local/bin/mise` using the standalone installer, not Homebrew.
 

@@ -398,7 +398,7 @@ status_indicators = "symbols"
 # [ui.sidebar.agents.rows_by_agent]
 # claude = [["state_icon", "workspace", "tab"], ["terminal_title_stripped"], ["agent"]]
 
-# Show what each Claude/Codex/Grok pane is working on in the sidebar via the terminal title.
+# Show what each Claude/Codex pane is working on in the sidebar via the terminal title.
 # $account is the Claude account type (Team/Max) reported by the
 # herdr-claude-account.sh SessionStart hook. For Codex, $account is the ChatGPT
 # plan (Pro 20x/Pro 5x/Plus/Business) and $launch the command that started the
@@ -418,7 +418,6 @@ codex = [
   ["terminal_title_stripped"],
   ["$launch", { token = "$account", rules = [{ equals = "Business", fg = "#89b4fa", bold = true }, { equals = "Pro 20x", fg = "#cba6f7", bold = true }, { equals = "Pro 5x", fg = "#cba6f7", bold = true }, { equals = "Plus", fg = "#a6e3a1", bold = true }] }],
 ]
-grok = [["state_icon", "machine", "workspace", "tab"], ["terminal_title_stripped"], ["agent"]]
 
 # Expanded space rows. Built-ins are state_icon, state_text, workspace, branch, and git_status.
 # Custom values reported through workspace metadata use a $name token, for example $jj_status.
@@ -498,9 +497,9 @@ reveal_hidden_cursor_for_cjk_ime = true
 # Optional allow-list: only reveal for focused panes whose detected agent
 # matches one of these names. Empty means apply to any focused pane.
 # If the list contains no valid names, the reveal does not apply.
-# Accepted: pi, claude, codex, gemini, cursor, devin, cline, opencode,
-# copilot, kimi, kiro, droid, amp, grok, hermes, kilo, qodercli, qoder.
-cjk_ime_agents = ["claude", "grok", "codex", "pi"]
+# Examples: pi, claude, codex, gemini, cursor, devin, cline, opencode,
+# copilot, kimi, kiro, droid, amp, hermes, kilo, qodercli, qoder.
+cjk_ime_agents = ["claude", "codex", "pi"]
 # Cursor shape rendered when reveal_hidden_cursor_for_cjk_ime is true.
 # Values: block, steady_block (default), underline, steady_underline, bar, steady_bar.
 # cjk_ime_cursor_shape = "steady_block"
