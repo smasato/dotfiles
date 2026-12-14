@@ -30,8 +30,8 @@ if [ ! -x "$HOME/.local/bin/mise" ]; then
 fi
 {{ if not .work -}}
 # Probe's pinned Git dependency is unsupported by the embedded npm installer.
-# Install its prerequisites before the scoped npm override and repair hook.
-mise install --yes node python ripgrep
+# mise checks for a configured aube offline even when npm is the installer.
+mise install --yes node python ripgrep github:aubepkg/aube
 MISE_NPM_PACKAGE_MANAGER=npm mise install --yes npm:@probelabs/probe
 mise exec -- python3 "$HOME/.local/bin/patch-probe.py"
 {{ end -}}
