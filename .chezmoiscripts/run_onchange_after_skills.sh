@@ -69,7 +69,7 @@ skills add mattpocock/skills \
   --skill prototype --skill ask-matt --skill code-review --skill codebase-design \
   --skill diagnosing-bugs --skill domain-modeling \
   --skill implement --skill improve-codebase-architecture --skill research \
-  --skill resolving-merge-conflicts --skill setup-matt-pocock-skills \
+  --skill setup-matt-pocock-skills \
   --skill to-spec --skill to-tickets --skill triage --skill wayfinder --skill wizard \
   --skill claude-handoff --skill implement-spec --skill loop-me --skill retro \
   --skill setup-ts-deep-modules --skill writing-beats --skill writing-fragments \

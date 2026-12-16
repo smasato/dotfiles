@@ -1,7 +1,6 @@
 {{- /* chezmoi:modify-template */ -}}
-{{- /* hooks.json is also written by herdr and orca, so only the
-herdr-codex-account.sh entries are updated in place; everything else passes
-through untouched. Codex owns the async SessionStart/Stop work and cancels it
+{{- /* Update only herdr-codex-account.sh entries in place. Preserve other hooks.
+Codex owns the async SessionStart/Stop work and cancels it
 on exit; SessionEnd only clears metadata. Entries are appended (never inserted) because
 Codex keys hook trust hashes by array index in each home's config.toml
 [hooks.state]. */ -}}

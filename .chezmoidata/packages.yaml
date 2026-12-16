@@ -3,7 +3,6 @@ packages:
     taps:
       base:
         - rjyo/moshi
-        - stablyai/orca
       personal: []
       work: []
     brews:
@@ -57,7 +56,6 @@ packages:
         libidn2:
         libsndfile:
         libsodium:
-        libtiff:
         libuv:
         libyaml:
         libzip:
@@ -87,7 +85,6 @@ packages:
         ugrep:
         unibilium:
         utf8proc:
-        webp:
         wimlib:
         x264:
         x265:
@@ -133,7 +130,6 @@ packages:
         - setapp
         - slack
         - spotify
-        - stablyai/orca/orca
         - sunsama
         - tailscale-app
         - zoom
