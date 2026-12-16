@@ -101,8 +101,6 @@ packages:
         icu4c:
         libedit:
         libpng:
-        unbound:
-          restart_service: true
         yt-dlp:
       work:
         aqua:
