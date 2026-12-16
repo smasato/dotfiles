@@ -116,6 +116,7 @@ packages:
         - 1password-cli
         - arc
         - atok
+        - betterdisplay
         - chatgpt
         - claude
         - devin-cli
@@ -146,7 +147,6 @@ packages:
       work:
         - aws-vault
         - aws-vpn-client
-        - betterdisplay
         - font-noto-sans-jp
         - google-chrome@canary
         - keyboard-maestro
