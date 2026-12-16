@@ -79,6 +79,7 @@ packages:
         readline:
         sevenzip:
         srt:
+        switchaudio-osx:
         tcl-tk:
         terminal-notifier:
         tesseract:
@@ -102,6 +103,7 @@ packages:
         libpng:
         unbound:
           restart_service: true
+        yt-dlp:
       work:
         aqua:
         k9s:
@@ -114,7 +116,10 @@ packages:
         - 1password-cli
         - arc
         - atok
+        - chatgpt
+        - claude
         - devin-cli
+        - devin-desktop
         - fantastical
         - firefox@developer-edition
         - font-m+-nerd-font
@@ -124,6 +129,7 @@ packages:
         - google-drive
         - karabiner-elements
         - keka
+        - linear
         - raycast
         - setapp
         - slack
