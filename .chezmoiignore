@@ -23,8 +23,3 @@ hk.pkl
 {{- if .work }}
 .local/bin/patch-probe.py
 {{- end }}
-{{- if or .work (ne .chezmoi.hostname "smasato-mini") }}
-# This tunnel belongs to the personal Mac mini. Never start it on another host.
-.config/pitchfork/config.toml
-.config/tunnel-client/probe.yaml
-{{- end }}
