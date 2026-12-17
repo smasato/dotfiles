@@ -149,6 +149,27 @@ class OmpQuotaPolicyTests(unittest.TestCase):
                 self.assertEqual(config["codexResets"]["keepCredits"], 2)
                 self.assertEqual(render(template, config, self.home), config)
 
+    def test_per_call_codex_models_survive_migration_without_changing_task_role(self):
+        self.current["task"] = {
+            "agentModelOverrides": {"task": "@task", "scout": "@smol", "sonic": "@smol"}
+        }
+        config = render(TEMPLATES["default"], self.current, self.home)
+        task = config["task"]
+        self.assertEqual(config["modelRoles"]["task"], self.current["modelRoles"]["task"])
+        self.assertTrue({"task", "scout", "sonic"}.isdisjoint(task["agentModelOverrides"]))
+        grants = {value.split(":")[0] for value in config["modelRoles"].values()}
+        codex = {m for m in config["enabledModels"] if m.startswith("openai-codex/")}
+        self.assertLessEqual(codex, grants.intersection(task["perCallModelAllow"]))
+        (self.home / ".omp/agent/config.yml").write_text(json.dumps(config))
+        security = render(TEMPLATES["security"], {}, self.home)
+        self.assertNotIn("task_sol", security["modelRoles"])
+        self.assertEqual(security["task"]["agentModelOverrides"]["task"], "@task")
+        self.assertEqual(render(TEMPLATES["default"], config, self.home), config)
+
+        self.current["task"]["agentModelOverrides"]["task"] = "@slow"
+        custom = render(TEMPLATES["default"], self.current, self.home)
+        self.assertEqual(custom["task"]["agentModelOverrides"]["task"], "@slow")
+
     def test_default_profile_moves_replaced_codex_roles_to_successors(self):
         self.current["modelRoles"] = {
             "slow": "openai-codex/gpt-6-astra:xhigh",

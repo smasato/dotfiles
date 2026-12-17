@@ -17,8 +17,6 @@
       "advisor" (dict "enabled" true)
       "task" (dict
         "agentModelOverrides" (dict
-          "sonic" "@smol"
-          "task" "@task"
           "reviewer" "@review"
           "security-reviewer" "@slow")
         "agentAdvisor" (dict
@@ -33,6 +31,13 @@
 -}}
 {{- if .chezmoi.stdin -}}
 {{-   $config = mergeOverwrite $config (fromYaml .chezmoi.stdin) -}}
+{{- end -}}
+{{- /* 組み込みと同じ固定指定だけを外す。固定指定があると呼び出し時に model を選べない。 */ -}}
+{{- $overrides := $config.task.agentModelOverrides -}}
+{{- range $agent, $role := dict "task" "@task" "scout" "@smol" "sonic" "@smol" -}}
+{{-   if eq (get $overrides $agent) $role -}}
+{{-     $_ := unset $overrides $agent -}}
+{{-   end -}}
 {{- end -}}
 {{- /* 置き換え済みの Codex モデルを指す既存 role と fallback は後継へ移す（thinking 指定は維持） */ -}}
 {{- $successors := dict
@@ -59,6 +64,7 @@
 {{-   $_ := set $config.retry.fallbackChains $role $migrated -}}
 {{- end -}}
 {{- /* chezmoi で強制する設定 */ -}}
+{{- /* perCallModelAllow はロールで許可した候補を絞る。Astra は review などで登録済み。 */ -}}
 {{- $enforced := dict
       "enabledModels" (list
         "openai-codex/gpt-6.3-astra"
@@ -79,7 +85,11 @@
         "anthropic/claude-mythos-5-2"
         "amazon-bedrock/*"
         "google-ai-ultra/*")
-      "modelRoles" (dict "judge" "typesafe/jev-1.14.0")
+      "modelRoles" (dict
+        "judge" "typesafe/jev-1.14.0"
+        "task_luna" "openai-codex/gpt-6-luna"
+        "task_sol" "openai-codex/gpt-6.2-sol"
+        "task_terra" "openai-codex/gpt-6.1-terra")
       "cycleOrder" (list "smol" "default" "slow")
       "advisor" (dict "reviewInterval" 1)
       "retry" (dict
@@ -146,8 +156,7 @@
           "openai-codex/gpt-6-luna"
           "openai-codex/gpt-6.2-sol"
           "openai-codex/gpt-6.1-terra"
-          "anthropic/claude-mythos-5-2")
-        "agentModelOverrides" (dict "scout" "@smol"))
+          "anthropic/claude-mythos-5-2"))
       "dev" (dict "autoqa" false)
       "gc" (dict "stale" true)
       "telemetry" (dict "otlpExportEnabled" false)

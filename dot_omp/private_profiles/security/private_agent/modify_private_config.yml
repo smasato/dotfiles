@@ -23,7 +23,11 @@
 {{-     $_ = unset $config $section -}}
 {{-   end -}}
 {{- end -}}
+{{- range $role := list "task_luna" "task_sol" "task_terra" -}}
+{{-   $_ = unset $config.modelRoles $role -}}
+{{- end -}}
 {{- $defaults := dict
+      "task" (dict "agentModelOverrides" (dict "scout" "@smol" "sonic" "@smol" "task" "@task"))
       "enabledModels" (list
         "devin/glm-5-3-1m"
         "devin/glm-5-3-flash-1m"
