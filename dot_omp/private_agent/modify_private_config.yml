@@ -110,11 +110,11 @@
       "bash" (dict "gitGuard" true)
       "input" (dict "confirmClear" "double" "confirmExit" "double" "confirmInterrupt" true)
       "images" (dict "questionRouting" "active")
-      "tools" (dict "approvalKeys" "strict")
+      "tools" (dict "approvalKeys" "strict" "textToolCalls" false)
       "tier" (dict
         "openai" "ultrafast"
-        "subagent" "ultrafast"
-        "advisor" "ultrafast")
+        "subagent" "none"
+        "advisor" "none")
       "find" (dict "enabled" "on")
       "astGrep" (dict "enabled" true)
       "github" (dict "enabled" true)
@@ -137,8 +137,7 @@
       "display" (dict
         "toolActivity" "concise"
         "cacheMissMarker" true
-        "showTokenUsage" true
-        "showTurnTime" true
+        "usage" .omp.usage
         "pinnedAgents" "full"
         "subagentLivePreview" true)
       "task" (dict
@@ -164,4 +163,6 @@
 {{- $config = mergeOverwrite $config $enforced -}}
 {{- $_ := unset $config.codexResets "autoRedeem" -}}
 {{- $_ = unset $config.claudeResets "autoRedeem" -}}
+{{- $_ = unset $config.display "showTokenUsage" -}}
+{{- $_ = unset $config.display "showTurnTime" -}}
 {{- toYaml $config | trim -}}

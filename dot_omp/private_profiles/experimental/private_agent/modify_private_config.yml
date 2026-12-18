@@ -110,8 +110,7 @@
       "terminal" (dict "showProgress" true)
       "display" (dict
         "cacheMissMarker" true
-        "showTokenUsage" true
-        "showTurnTime" true)
+        "usage" .omp.usage)
       "task" (dict
         "enableLsp" true
         "enableEffort" true
@@ -124,4 +123,6 @@
 {{- $config = mergeOverwrite $config $enforced -}}
 {{- $_ := unset $config.codexResets "autoRedeem" -}}
 {{- $_ = unset $config.claudeResets "autoRedeem" -}}
+{{- $_ = unset $config.display "showTokenUsage" -}}
+{{- $_ = unset $config.display "showTurnTime" -}}
 {{- toYaml $config | trim -}}

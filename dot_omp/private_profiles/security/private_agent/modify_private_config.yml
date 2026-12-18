@@ -68,6 +68,8 @@
 {{- $_ = set $config "enabledModels" (concat (get $config "enabledModels" | default list) (get $defaults "enabledModels") | uniq) -}}
 {{- $config = mergeOverwrite $config (dict
       "advisor" (dict "reviewInterval" 3)
+      "tools" (dict "textToolCalls" false)
+      "display" (dict "usage" .omp.usage)
       "modelRoles" (dict "security_openai" "openai-codex/gpt-daybreak-blue-latest:medium")
       "retry" (dict
         "usageAwareFallback" true
@@ -79,4 +81,6 @@
       "telemetry" (dict "otlpExportEnabled" false)) -}}
 {{- $_ = unset $config.codexResets "autoRedeem" -}}
 {{- $_ = unset $config.claudeResets "autoRedeem" -}}
+{{- $_ = unset $config.display "showTokenUsage" -}}
+{{- $_ = unset $config.display "showTurnTime" -}}
 {{- toYaml $config | trim -}}

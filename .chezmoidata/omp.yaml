@@ -1,0 +1,11 @@
+omp:
+  usage:
+    enabled: true
+    items:
+      - turn.time
+      - turn.tokens
+      - turn.cost
+      - request.cache
+      - request.ttft
+      - request.rate
+      - request.cost

@@ -10,7 +10,7 @@ local linters = new Mapping<String, Step> {
     }
 
     ["omp-config"] {
-        glob = List("dot_omp/**/modify_private_config.yml", "scripts/test-omp-config.py")
+        glob = List(".chezmoidata/omp.yaml", "dot_omp/**/modify_private_config.yml", "scripts/test-omp-config.py")
         check = "python3 scripts/test-omp-config.py"
     }
 

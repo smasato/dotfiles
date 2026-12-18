@@ -108,6 +108,36 @@ class OmpQuotaPolicyTests(unittest.TestCase):
                         "strict" if profile == "default" else keys,
                     )
 
+    def test_text_tool_calls_stay_configurable_only_in_experimental(self):
+        for profile, template in TEMPLATES.items():
+            for enabled in (True, False):
+                with self.subTest(profile=profile, enabled=enabled):
+                    current = {"tools": {"textToolCalls": enabled}}
+                    config = render(template, current, self.home)
+                    self.assertIs(
+                        config["tools"]["textToolCalls"],
+                        enabled if profile == "experimental" else False,
+                    )
+
+    def test_usage_migration_replaces_legacy_and_already_migrated_settings(self):
+        current = {
+            "display": {
+                "showTokenUsage": True,
+                "showTurnTime": True,
+                "usage": {"enabled": False, "items": ["request.delta"]},
+            }
+        }
+        for profile, template in TEMPLATES.items():
+            with self.subTest(profile=profile):
+                config = render(template, current, self.home)
+                display = config["display"]
+                self.assertNotIn("showTokenUsage", display)
+                self.assertNotIn("showTurnTime", display)
+                self.assertTrue(display["usage"]["enabled"])
+                self.assertIn("request.cost", display["usage"]["items"])
+                self.assertNotIn("request.delta", display["usage"]["items"])
+                self.assertEqual(render(template, config, self.home), config)
+
     def test_default_settings_do_not_leak_into_other_profiles(self):
         settings = [
             ("session", "worktreeScope", "directory", "repo"),
