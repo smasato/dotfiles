@@ -1,0 +1,8 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- /* Replace rustup's login hook without overwriting other profile settings. */ -}}
+{{- $profile := regexReplaceAll `(?m)^\. "\$HOME/\.cargo/env"(\n|$)` .chezmoi.stdin "" -}}
+{{- $shims := `export PATH="$HOME/.local/share/mise/shims:$PATH"` -}}
+{{- if not (has $shims (splitList "\n" $profile)) -}}
+{{ $shims }}
+{{ end -}}
+{{ $profile -}}

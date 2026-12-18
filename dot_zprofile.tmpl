@@ -23,9 +23,6 @@ export PATH="$PATH:$HOME/dev/bin"
 # Append Homebrew curl so the system curl takes precedence
 [ -d {{ output "brew" "--prefix" | trim }}/opt/curl ] && export PATH=$PATH:{{ output "brew" "--prefix" | trim }}/opt/curl/bin
 
-# Rust
-[ -d $HOME/.cargo ] && . "$HOME/.cargo/env"
-
 # Development tools PATH
 {{- if lookPath "aqua" }}
 export PATH="$(aqua root-dir)/bin:$PATH"
