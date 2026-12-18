@@ -4,7 +4,7 @@
   "cursor": {
     "smooth_blink": true
   },
-  "bell_ripple": true,
+  "ripples": "full",
   "link_target": "Browser",
   "layout": "Rail",
   "font_family": "UDEV Gothic NF",
