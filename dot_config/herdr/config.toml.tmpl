@@ -401,11 +401,8 @@ status_indicators = "symbols"
 # Show what each Claude/Codex pane is working on in the sidebar via the terminal title.
 # $account is the Claude account type (Team/Max) reported by the
 # herdr-claude-account.sh SessionStart hook. For Codex, $account is the ChatGPT
-# plan (Pro 20x/Pro 5x/Plus/Business) and $launch the command that started the
-# pane (codex, or wcodex1..3 for the work seats), both reported by
-# herdr-codex-account.sh. $launch stands in for the agent token because the
-# same script sets display_agent to "<launch> · <quota>" for the pane border,
-# and that would replace "codex" in the sidebar too.
+# plan (Pro 20x/Pro 5x/Plus/Business). herdr-codex-account.sh reports
+# $launch as "codex" so the sidebar omits the quota shown in the pane border.
 [ui.sidebar.agents.rows_by_agent]
 # Custom rows must include machine explicitly for multi-machine navigation.
 claude = [

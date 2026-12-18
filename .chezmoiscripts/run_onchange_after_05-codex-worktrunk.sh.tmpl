@@ -2,38 +2,30 @@
 #!/bin/bash
 set -euo pipefail
 
-# Config defaults register the marketplace; this also installs the plugin and
-# verifies each home through Codex's own inventory. No shared-cache assumptions.
+# Config defaults register the marketplace. Verify installation with the Codex CLI.
 # defaults: {{ include "dot_codex/modify_private_config.toml" | sha256sum }}
 export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin"
 cd "${HOME}"
 eval "$(mise env -s bash)"
-codex_homes=("$HOME/.codex")
-{{ if .work -}}
-codex_homes+=("$HOME/.codex_work1" "$HOME/.codex_work2" "$HOME/.codex_work3")
-{{ end -}}
-for codex_home in "${codex_homes[@]}"; do
-  export CODEX_HOME="$codex_home"
-  # Keep an explicit per-home opt-out; installing would re-enable the plugin.
-  if python3 - "$CODEX_HOME/config.toml" <<'PY'
+export CODEX_HOME="$HOME/.codex"
+# Installing would re-enable an explicitly disabled plugin.
+if python3 - "$CODEX_HOME/config.toml" <<'PY'
 import pathlib, sys, tomllib
 config = tomllib.loads(pathlib.Path(sys.argv[1]).read_text())
 disabled = config.get("plugins", {}).get("worktrunk@worktrunk", {}).get("enabled") is False
 sys.exit(0 if disabled else 1)
 PY
-  then
-    printf 'Worktrunk disabled in %s; leaving it disabled.\n' "$CODEX_HOME"
-    continue
-  fi
-  # Config registration does not create the per-home marketplace snapshot.
-  # Add is idempotent; list fails if that snapshot has not been fetched yet.
-  codex plugin marketplace add max-sixty/worktrunk
-  plugins=$(codex plugin list --marketplace worktrunk --json)
-  if ! jq -e 'any(.installed[]; .pluginId == "worktrunk@worktrunk" and .installed and .enabled)' <<<"$plugins" >/dev/null; then
-    codex plugin add worktrunk@worktrunk
-  fi
+then
+  printf 'Worktrunk disabled in %s; leaving it disabled.\n' "$CODEX_HOME"
+  exit 0
+fi
+# Config registration does not fetch the marketplace snapshot required by list.
+codex plugin marketplace add max-sixty/worktrunk
+plugins=$(codex plugin list --marketplace worktrunk --json)
+if ! jq -e 'any(.installed[]; .pluginId == "worktrunk@worktrunk" and .installed and .enabled)' <<<"$plugins" >/dev/null; then
+  codex plugin add worktrunk@worktrunk
   plugins=$(codex plugin list --marketplace worktrunk --json)
   jq -e 'any(.installed[]; .pluginId == "worktrunk@worktrunk" and .installed and .enabled)' <<<"$plugins" >/dev/null
-  printf 'Worktrunk installed and enabled in %s\n' "$CODEX_HOME"
-done
+fi
+printf 'Worktrunk installed and enabled in %s\n' "$CODEX_HOME"
 {{- end }}

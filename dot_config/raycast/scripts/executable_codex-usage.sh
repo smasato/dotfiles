@@ -11,11 +11,11 @@
 # @raycast.packageName Codex
 
 # Documentation:
-# @raycast.description Show Codex (ChatGPT) subscription usage limits (personal account, ~/.codex).
+# @raycast.description Show Codex (ChatGPT) subscription usage limits.
 # @raycast.author smasato
 # @raycast.authorURL https://raycast.com/smasato
 
-# Fetch + format live in ~/.local/bin/codex-usage (shared with wcodex*-usage and herdr).
+# Herdr uses the same quota and cache as this widget.
 "$HOME/.local/bin/codex-usage" || {
     echo "usage unavailable"
     exit 1

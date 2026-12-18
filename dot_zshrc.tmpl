@@ -131,10 +131,6 @@ omp() {
 {{- if .work }}
 # Work Claude account; ~/.claude (plain `claude`) is the personal account.
 alias wclaude='CLAUDE_CONFIG_DIR="$HOME/.claude_work" claude'
-# Work Business seats; ~/.codex (plain `codex`) is the personal account.
-alias wcodex1='CODEX_HOME="$HOME/.codex_work1" codex'
-alias wcodex2='CODEX_HOME="$HOME/.codex_work2" codex'
-alias wcodex3='CODEX_HOME="$HOME/.codex_work3" codex'
 {{- end }}
 
 {{- if lookPath "eza" }}

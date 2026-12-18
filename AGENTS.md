@@ -38,8 +38,7 @@ This is a chezmoi-managed dotfiles repository for a macOS development environmen
 - `/dot_config/`: Deployed to `~/.config` - bat, ghostty, herdr, hunk, mise, nvim, atuin, karabiner, raycast, starship.toml
 - `/dot_claude/`: Claude Code configuration - global CLAUDE.md, settings template, and a `skills` symlink to `~/.agents/skills`
 - `/dot_claude_work/`: Work-only (`.work`) Claude home. Symlinks into `~/.claude` (settings, CLAUDE.md, agents, hooks, rules) and `~/.agents/skills` so the `wclaude` alias (`CLAUDE_CONFIG_DIR=~/.claude_work`) shares config while keeping its own authentication and sessions. Plain `claude` uses the personal account in the standard home. See `docs/claude-accounts.md` when switching from the old `pclaude` layout
-- `/dot_codex/`: Codex CLI configuration for the personal account (`~/.codex`) - global AGENTS.md overlay and `config.toml` (modify-template; existing settings take precedence over defaults). The modify-template is copied byte-identical into `dot_codex_work1` / `dot_codex_work2` / `dot_codex_work3` because chezmoi modify-templates cannot include `.chezmoitemplates`
-- `/dot_codex_work1/`, `/dot_codex_work2/`, `/dot_codex_work3/`: Work-only (`.work`) Codex homes for the three Business seats. Symlinks into `~/.codex` (AGENTS.md, rules, skills, plugins, hooks.json) plus their own `config.toml` so the `wcodex1` / `wcodex2` / `wcodex3` aliases (`CODEX_HOME`) share config while keeping separate `auth.json` / sessions
+- `/dot_codex/`: Both profiles use `~/.codex` for Codex CLI. The `config.toml` modify-template preserves existing settings and removes Probe on work machines.
 - `/dot_agents/`: Deployed to `~/.agents` - canonical agent skills store (e.g. create-pr), shared across agents
 - `/.chezmoidata/`: Data files for templates - `packages.yaml` (Homebrew packages)
 - `/.chezmoiscripts/`: Install/setup scripts run by chezmoi (Homebrew packages, macOS defaults, agent skills, etc.)

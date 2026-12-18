@@ -1,4 +1,4 @@
-"""Install/inspect isolated Codex homes through CLI stubs; never contact a marketplace."""
+"""Install and inspect Worktrunk through CLI stubs without contacting a marketplace."""
 import json
 import os
 from pathlib import Path
@@ -43,7 +43,7 @@ class CodexPluginTests(unittest.TestCase):
             path = root / name
             path.write_text("#!/bin/sh\nexit 0\n" if name == "mise" else f"#!{sys.executable}\n{STUB}")
             path.chmod(0o755)
-        for name in (".claude", ".claude_work", ".codex", ".codex_work1", ".codex_work2", ".codex_work3"):
+        for name in (".claude", ".claude_work", ".codex"):
             home = root / name
             home.mkdir()
             (home / "config.toml").write_text(
@@ -54,32 +54,35 @@ class CodexPluginTests(unittest.TestCase):
                     PATH=f"{root}:{os.environ['PATH']}", CODEX_HOME="inherited-wrong-home",
                     CLAUDE_CONFIG_DIR="inherited-wrong-home")
 
-    def test_install_verify_and_preserve_disabled_homes(self):
+    def test_install_verify_and_preserve_opt_out(self):
         rendered = subprocess.check_output([
             "chezmoi", "execute-template", "--override-data", '{"work":true}', "--file",
             str(ROOT / ".chezmoiscripts/run_onchange_after_05-codex-worktrunk.sh.tmpl")], text=True)
         subprocess.run(["shellcheck", "-"], input=rendered, text=True, check=True)
-        for mode in ("fresh", "offline", "missing-after-install"):
+        for mode in ("fresh", "disabled", "offline", "missing-after-install"):
             with self.subTest(mode=mode), tempfile.TemporaryDirectory() as directory:
                 root = Path(directory)
                 env = self.fixture(root, mode)
-                (root / ".codex_work2/config.toml").write_text(
-                    '[plugins."worktrunk@worktrunk"]\nenabled = false\n')
+                if mode == "disabled":
+                    (root / ".codex/config.toml").write_text(
+                        '[plugins."worktrunk@worktrunk"]\nenabled = false\n')
                 script = rendered.replace('export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin"',
                                           "export PATH=" + shlex.quote(env["PATH"]))
                 result = subprocess.run(["/bin/bash"], input=script, text=True, env=env, capture_output=True)
-                if mode != "fresh":
+                if mode in ("offline", "missing-after-install"):
                     self.assertNotEqual(result.returncode, 0)
                     continue
                 self.assertEqual(result.returncode, 0, result.stderr)
-                for name in (".codex", ".codex_work1", ".codex_work3"):
-                    self.assertTrue((root / name / "installed").exists())
-                self.assertFalse((root / ".codex_work2/installed").exists())
-                # A second execution verifies state without reinstalling any home.
+                if mode == "disabled":
+                    self.assertFalse((root / "calls").exists())
+                    self.assertIn("leaving it disabled", result.stdout)
+                    continue
+                self.assertTrue((root / ".codex/installed").exists())
+                # A second execution verifies state without reinstalling.
                 (root / "calls").write_text("")
                 subprocess.run(["/bin/bash"], input=script, text=True, env=env, capture_output=True, check=True)
                 calls = [json.loads(line) for line in (root / "calls").read_text().splitlines()]
-                self.assertEqual({home for home, args in calls}, {".codex", ".codex_work1", ".codex_work3"})
+                self.assertEqual({home for home, args in calls}, {".codex"})
                 self.assertFalse(any(args == ["plugin", "add", "worktrunk@worktrunk"]
                                      for home, args in calls))
 
@@ -90,14 +93,12 @@ class CodexPluginTests(unittest.TestCase):
             command = [sys.executable, str(ROOT / "scripts/check-worktrunk-plugins.py")]
             result = subprocess.run(command, env=env, text=True, capture_output=True)
             self.assertNotEqual(result.returncode, 0)
-            self.assertIn(".codex_work3: missing or disabled", result.stdout)
-            for home in root.glob(".codex*"):
-                (home / "installed").touch()
+            self.assertIn(".codex: missing or disabled", result.stdout)
+            (root / ".codex/installed").touch()
             result = subprocess.run(command, env=env, text=True, capture_output=True)
             self.assertEqual(result.returncode, 0, result.stderr)
             calls = [json.loads(line) for line in (root / "calls").read_text().splitlines()]
-            self.assertEqual({home for home, args in calls},
-                             {".claude", ".claude_work", ".codex", ".codex_work1", ".codex_work2", ".codex_work3"})
+            self.assertEqual({home for home, args in calls}, {".claude", ".claude_work", ".codex"})
             self.assertTrue(all("list" in args for home, args in calls))
 
 

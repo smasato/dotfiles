@@ -51,7 +51,7 @@ class Reporter:
         state["seq"] = max(state.get("seq", 0) + 1, time.time_ns())
         return state["seq"]
 
-    def report(self, seq, *, label=None, account=None, launch=None, clear=False,
+    def report(self, seq, *, usage="", account=None, clear=False,
                live=False, startup=False):
         args = ["herdr", "pane", "report-metadata", self.pane,
                 "--source", "codex-account", "--seq", str(seq)]
@@ -66,9 +66,8 @@ class Reporter:
                 # Bound the unguarded preview if the shell dies before the
                 # first prompt / SessionStart can attach a live-agent guard.
                 args += ["--ttl-ms", "60000"]
-            if label is not None:
-                args += ["--display-agent", label]
-            args += ["--token", f"launch={launch}"]
+            args += ["--display-agent", f"codex · {usage}" if usage else "codex",
+                     "--token", "launch=codex"]
             args += (["--token", f"account={account}"] if account else
                      ["--clear-token", "account"])
         # Hold the lock through the report, so ownership cannot change between
@@ -89,22 +88,21 @@ class Reporter:
         return Path.home() / ".codex"
 
     @staticmethod
-    def identity(home):
-        launch = "wcodex" + home.name.removeprefix(".codex_work") if home.name.startswith(".codex_work") else "codex"
+    def plan(home):
         try:
             auth = json.loads((home / "auth.json").read_text())
             token = auth["tokens"]["id_token"]
             if not isinstance(token, str):
-                return launch, None
+                return None
             payload = token.split(".")[1]
             claims = json.loads(base64.urlsafe_b64decode(payload + "=" * (-len(payload) % 4)))
             plan = claims["https://api.openai.com/auth"]["chatgpt_plan_type"]
             if not isinstance(plan, str):
-                return launch, None
+                return None
         except (OSError, ValueError, KeyError, IndexError, TypeError):
-            return launch, None
-        return launch, {"pro": "Pro 20x", "prolite": "Pro 5x", "plus": "Plus",
-                        "self_serve_business_prolite": "Business"}.get(plan, plan)
+            return None
+        return {"pro": "Pro 20x", "prolite": "Pro 5x", "plus": "Plus",
+                "self_serve_business_prolite": "Business"}.get(plan, plan)
 
     def usage(self, home, cached=False):
         args = [self.usage_command, "--codex-home", str(home), "--compact"]
@@ -120,7 +118,7 @@ class Reporter:
 
     def start(self):
         home = self.home({})
-        launch, account = self.identity(home)
+        account = self.plan(home)
         usage = self.usage(home, cached=True)
         owner = uuid.uuid4().hex
         with self.locked() as (state, save):
@@ -128,8 +126,7 @@ class Reporter:
             seq = self.sequence(state)
             state["request"] = seq
             save()
-            self.report(seq, label=f"{launch} · {usage}" if usage else launch,
-                        account=account, launch=launch, startup=True)
+            self.report(seq, usage=usage, account=account, startup=True)
         return owner
 
     def matches(self, state, event, *, active=True):
@@ -162,7 +159,7 @@ class Reporter:
             return
         starting = event["hook_event_name"] == "SessionStart"
         home = self.home(event)
-        launch, account = self.identity(home)
+        account = self.plan(home)
         with self.locked() as (state, save):
             if self.owner:
                 if self.owner != state.get("owner") or state.get("closed"):
@@ -185,7 +182,7 @@ class Reporter:
             if starting:
                 seq = self.sequence(state)
                 save()
-                self.report(seq, label=launch, account=account, launch=launch, live=True)
+                self.report(seq, account=account, live=True)
             owner = state["owner"]
             ticket = self.sequence(state)
             state["request"] = ticket
@@ -200,8 +197,7 @@ class Reporter:
             if (not self.matches(state, event) or state.get("owner") != owner
                     or state.get("request") != ticket):
                 return
-            self.report(ticket, label=f"{launch} · {usage}", account=account,
-                        launch=launch, live=True)
+            self.report(ticket, usage=usage, account=account, live=True)
 
 
 def main():

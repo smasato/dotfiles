@@ -15,7 +15,7 @@ Worktrunk（`wt` CLI）による git worktree 管理の構成メモ。
 | `dot_config/herdr/scripts/worktree.py`                          | レイアウトの再開・排他制御と削除前後の ID 照合を共通実装              |
 | `.chezmoiscripts/run_onchange_after_herdr-plugins.sh.tmpl`      | Herdr の `herdr-worktrunk` プラグインをインストール                   |
 | `.chezmoiscripts/run_after_04-claude-worktrunk.sh.tmpl`         | 毎回の apply 後に Claude の Worktrunk プラグインを更新                |
-| `.chezmoiscripts/run_onchange_after_05-codex-worktrunk.sh.tmpl` | Codex の各 home に Worktrunk plugin を導入し、CLI で有効化を確認      |
+| `.chezmoiscripts/run_onchange_after_05-codex-worktrunk.sh.tmpl` | `~/.codex` に Worktrunk plugin を導入し、CLI で有効化を確認           |
 | `.chezmoiscripts/run_onchange_after_08-omp-worktrunk.sh.tmpl`   | oh-my-pi に Worktrunk の activity hook を導入し、`config show` で確認 |
 | `dot_claude/settings.json.tmpl`                                 | Claude Code の worktrunk プラグイン有効化と worktree 権限             |
 
@@ -253,14 +253,12 @@ claude plugin update worktrunk@worktrunk --scope user
 
 ## Codex 連携と plugin の確認
 
-４つの Codex config の既定値に Worktrunk marketplace と plugin の有効化を登録している。
-既存の per-home 設定を優先するため、明示した `enabled = false` は保持する。
-初回適用と導入スクリプト変更時に `run_onchange_after_05-codex-worktrunk.sh.tmpl` が動き、
-標準 home、仕事環境では work1 / work2 / work3 に不足する plugin を導入する。
-`CODEX_HOME` を１つずつ指定し、共有キャッシュの存在だけで完了とは判断しない。
-明示的に無効化した home は導入を省き、その旨を表示する。
+個人環境でも仕事環境でも `~/.codex/config.toml` に Worktrunk marketplace と plugin の既定値を設定する。
+初回適用時と導入スクリプトの変更時に `run_onchange_after_05-codex-worktrunk.sh.tmpl` が
+`~/.codex` に不足する plugin を導入し、Codex CLI で有効化を確認する。
+`enabled = false` を明示している場合は設定を維持し、導入を見送った旨を表示する。
 
-手動で導入する場合は対象 home を指定する。
+手動で導入する場合も `~/.codex` を指定する。
 
 ```sh
 CODEX_HOME="$HOME/.codex" wt config plugins codex install --yes
@@ -271,8 +269,8 @@ CODEX_HOME="$HOME/.codex" codex plugin list --marketplace worktrunk --json
 marker を動かすには `features.hooks = true` も必要で、既定値は有効。導入後は Codex を再起動する。
 プロンプト送信時（`UserPromptSubmit`）に作業中、Stop / PermissionRequest 時に入力待ち、
 SessionEnd 時に marker を消す。セッション起動時（`SessionStart`）に設定するものではない。
-本体の mise 更新と plugin の更新は別。更新するときは対象 home を指定して
-`codex plugin marketplace upgrade worktrunk` を実行し、一覧で状態を再確認する。
+本体の mise 更新と plugin の更新は別。plugin を更新するには
+`CODEX_HOME="$HOME/.codex" codex plugin marketplace upgrade worktrunk` を実行し、一覧で状態を再確認する。
 [設定仕様](https://developers.openai.com/codex/config-reference/)、
 [Worktrunk の Codex hook](https://github.com/max-sixty/worktrunk/blob/v0.77.0/plugins/worktrunk/.codex-plugin/plugin.json)
 
@@ -282,7 +280,7 @@ SessionEnd 時に marker を消す。セッション起動時（`SessionStart`�
 mise run check-worktrunk-plugins
 ```
 
-標準・仕事用 home それぞれで管理 CLI の JSON 一覧を読み、登録・有効状態を検証する。
+`~/.claude`、`~/.claude_work`、`~/.codex` で各 CLI の JSON 一覧を読み、登録・有効状態を検証する。
 存在しない home は `absent (not checked)` と表示して作成しない。
 不足・無効・取得失敗は終了コード 1。意図して無効化している home もこの確認では報告対象になる。
 v0.78 以降の `wt config show` は plugin の状態を各 CLI に問い合わせて判定する。

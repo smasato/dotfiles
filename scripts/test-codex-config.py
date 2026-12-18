@@ -1,4 +1,4 @@
-"""Verify Codex defaults preserve existing per-home settings."""
+"""Verify Codex defaults preserve existing settings."""
 
 from pathlib import Path
 import json
@@ -112,13 +112,6 @@ enabled = false
     def test_complete_config_preserves_comments_and_formatting(self):
         current = "# Keep this comment.\n" + render("")
         self.assertEqual(render(current), current)
-
-    def test_home_templates_are_identical(self):
-        for seat in (1, 2, 3):
-            self.assertEqual(
-                (ROOT / f"dot_codex_work{seat}/modify_private_config.toml").read_bytes(),
-                TEMPLATE.read_bytes(),
-            )
 
 
 if __name__ == "__main__":

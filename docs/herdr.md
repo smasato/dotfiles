@@ -14,12 +14,11 @@ macOS では prefix モード中に ASCII 入力ソースへ自動切り替え�
 順に確認するときは `prefix+a` / `prefix+shift+a`、番号が分かる場合は `prefix+alt+1..9` を使う。
 
 Claude のアカウント表示は **Team が青、Max が紫**。SessionStart hook が報告した値を色分けする。
-Codex は起動コマンド（`codex`、work seat は `wcodex1` / `wcodex2` / `wcodex3`）と
-ChatGPT のプラン（**Business が青、Pro 20x / Pro 5x が紫、Plus が緑**）を
-`~/.codex/herdr-codex-account.sh` が報告し、サイドバーの同じ行に表示する。
-同じスクリプトがペイン枠のラベルを `wcodex3 · S🔵14% (09/18 02:15) W🔵2% (09/18 13:00)` の形に
+Codex はサイドバーの `codex` の横に ChatGPT のプランを表示する。
+**Business が青、Pro 20x / Pro 5x が紫、Plus が緑**。
+`~/.codex/herdr-codex-account.sh` がペイン枠のラベルを `codex · S🔵14% (09/18 02:15) W🔵2% (09/18 13:00)` の形に
 置き換える（`codex-usage --compact` の出力。S は 5 時間、W は 7 日の使用率で、括弧内はリセット時刻）。
-起動直後は zsh の `codex` ラッパー関数（`wcodexN` alias も経由）が、
+起動直後は zsh の `codex` ラッパー関数が
 `codex-usage --cache-only --compact` で保存済みの使用率を表示する。通信は行わず、
 キャッシュがなければ起動コマンドだけを表示する。キャッシュには `⚠` と取得時刻が付く。
 SessionStart hook（最初のプロンプト送信時に発火）とターン終了時の Stop hook は
@@ -30,7 +29,7 @@ Codex の `async: true` で使用率を取得し、完了時に枠を更新す�
 SessionEnd とラッパーの終了処理が枠とアカウントtokenを消し、Herdrも実行中の `--agent codex` 表示を終了検知時に削除する。
 最初のプロンプト前の仮表示には60秒の期限を付け、シェルごと強制終了された場合の残留を防ぐ。
 通常の実行中表示には期限を付けないため、長いターンや待機中でも消えない。
-更新した SessionStart / Stop と新しい SessionEnd hook は各 CODEX_HOME の `/hooks` で trust し直す必要がある。
+SessionStart / Stop / SessionEnd hook の更新後は Codex の `/hooks` で trust し直す。
 他のhookの登録順は維持する。[Codexの非同期hook仕様](https://learn.chatgpt.com/docs/hooks#run-hooks-in-the-background)。
 Claude/Codex の独自行にも `machine` を含め、複数マシン接続時に実行先を確認できるようにしている。
 

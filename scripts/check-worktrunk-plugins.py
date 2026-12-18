@@ -1,4 +1,4 @@
-"""Read plugin state from each installed CLI, including existing work homes."""
+"""Check Worktrunk in the default Claude and Codex homes and the work Claude home."""
 import json
 import os
 from pathlib import Path
@@ -27,20 +27,18 @@ def inspect(kind, home):
 
 def main():
     failed = False
-    for kind, names in (("claude", (".claude", ".claude_work")),
-                        ("codex", (".codex", ".codex_work1", ".codex_work2", ".codex_work3"))):
-        for name in names:
-            home = Path.home() / name
-            if not home.exists():
-                print(f"{name}: absent (not checked)")
-                continue
-            try:
-                enabled = inspect(kind, home)
-                print(f"{name}: {'installed and enabled' if enabled else 'missing or disabled'}")
-                failed |= not enabled
-            except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as error:
-                print(f"{name}: unable to verify: {error}", file=sys.stderr)
-                failed = True
+    for kind, name in (("claude", ".claude"), ("claude", ".claude_work"), ("codex", ".codex")):
+        home = Path.home() / name
+        if not home.exists():
+            print(f"{name}: absent (not checked)")
+            continue
+        try:
+            enabled = inspect(kind, home)
+            print(f"{name}: {'installed and enabled' if enabled else 'missing or disabled'}")
+            failed |= not enabled
+        except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as error:
+            print(f"{name}: unable to verify: {error}", file=sys.stderr)
+            failed = True
     return int(failed)
 
 

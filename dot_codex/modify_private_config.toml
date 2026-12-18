@@ -1,9 +1,6 @@
 {{- /* chezmoi:modify-template */ -}}
-{{- /* Kept byte-identical across dot_codex and dot_codex_work1/2/3:
-chezmoi modify-templates cannot include .chezmoitemplates, so each Codex home
-carries its own copy. Existing per-home values take precedence over defaults,
-except Probe is removed on work profiles and its command and cwd use the
-personal home. */ -}}
+{{- /* Existing settings override defaults. Remove Probe on work profiles
+and set its command and cwd relative to the home directory on personal profiles. */ -}}
 {{- $defaults := fromToml `
 model = "gpt-6-astra"
 model_reasoning_effort = "medium"

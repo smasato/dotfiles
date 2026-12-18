@@ -39,7 +39,7 @@ class AccountTests(unittest.TestCase):
         self.root = Path(self.tmp.name)
         self.bin = self.root / "bin"
         self.bin.mkdir()
-        self.home = self.root / ".codex_work1"
+        self.home = self.root / ".codex"
         self.home.mkdir()
         payload = base64.urlsafe_b64encode(json.dumps({
             "https://api.openai.com/auth": {"chatgpt_plan_type": "pro"}
@@ -113,7 +113,9 @@ else:
     def test_start_only_reads_cache_and_clear_works_before_first_prompt(self):
         reporter = self.start()
         args = self.reports()[-1]
-        self.assertIn("wcodex1 · W cached", args)
+        self.assertIn("codex · W cached", args)
+        self.assertIn("launch=codex", args)
+        self.assertIn("account=Pro 20x", args)
         self.assertIn("--ttl-ms", args)
         self.assertNotIn("--agent", args)
         self.assertFalse((self.root / "live.ready").exists())
@@ -140,7 +142,7 @@ else:
         latest = self.reports()
         self.release(task, "old")
         self.assertEqual(self.reports(), latest)
-        self.assertIn("wcodex1 · W new", latest[-1])
+        self.assertIn("codex · W new", latest[-1])
         seqs = [int(args[args.index("--seq") + 1]) for args in latest]
         self.assertEqual(seqs, sorted(set(seqs)))
 
@@ -181,7 +183,7 @@ else:
         reporter.refresh(self.event())
         self.assertEqual(self.reports(), cleared)
         reporter.refresh(self.event(session="session-b"))
-        self.assertIn("wcodex1 · W live", self.reports()[-1])
+        self.assertIn("codex · W live", self.reports()[-1])
 
     def test_explicit_resume_can_reopen_ended_thread_in_same_cli(self):
         reporter = self.start()
@@ -190,7 +192,7 @@ else:
         event = self.event()
         event["source"] = "resume"
         reporter.refresh(event)
-        self.assertIn("wcodex1 · W live", self.reports()[-1])
+        self.assertIn("codex · W live", self.reports()[-1])
 
     def test_clear_cannot_slip_between_ownership_check_and_report(self):
         reporter = self.start()
@@ -199,7 +201,7 @@ else:
         original = reporter.report
 
         def paused(seq, **fields):
-            if fields.get("label", "").endswith("W live"):
+            if fields.get("usage") == "W live":
                 before_write.set()
                 if not allow_write.wait(timeout=3):
                     raise AssertionError("Test did not release the report")
@@ -256,11 +258,11 @@ else:
         reporter = self.reporter(CODEX_HOME="")
         home = reporter.home({"transcript_path": str(self.home / "sessions/file.jsonl")})
         self.assertEqual(home, self.home)
-        self.assertEqual(reporter.identity(home), ("wcodex1", "Pro 20x"))
+        self.assertEqual(reporter.plan(home), "Pro 20x")
         (self.home / "auth.json").unlink()
-        self.assertEqual(reporter.identity(home), ("wcodex1", None))
+        self.assertIsNone(reporter.plan(home))
         (self.home / "auth.json").write_text('{"tokens": {"id_token": null}}')
-        self.assertEqual(reporter.identity(home), ("wcodex1", None))
+        self.assertIsNone(reporter.plan(home))
 
 
 class HookConfigTests(unittest.TestCase):
@@ -309,18 +311,28 @@ class CacheTests(unittest.TestCase):
             key = hashlib.sha256(str(codex_home).encode()).hexdigest()[:8]
             cached = cache / f"{key}.json"
             env = dict(os.environ, XDG_CACHE_HOME=str(root / "cache"))
-            args = ["bash", str(ROOT / "dot_local/bin/executable_codex-usage"),
-                    "--codex-home", str(codex_home), "--cache-only", "--compact"]
+            command = ["bash", str(ROOT / "dot_local/bin/executable_codex-usage"), "--cache-only"]
+
             def run():
-                return subprocess.run(args, env=env, capture_output=True, text=True, timeout=3)
+                return subprocess.run([*command, "--codex-home", str(codex_home), "--compact"],
+                                      env=env, capture_output=True, text=True, timeout=3)
+
             self.assertEqual(run().returncode, 1)
-            cached.write_text(json.dumps({"rate_limit": {"primary_window": {
-                "used_percent": 14, "limit_window_seconds": 18000,
-                "reset_at": 1800000000}, "secondary_window": None}}))
+            cached.write_text(json.dumps({
+                "plan_type": "plus",
+                "email": "private@example.org",
+                "rate_limit": {"primary_window": {
+                    "used_percent": 14, "limit_window_seconds": 18000, "reset_at": 1800000000,
+                }, "secondary_window": None},
+            }))
             result = run()
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertIn("14%", result.stdout)
             self.assertIn("⚠", result.stdout)
+            full = subprocess.check_output(command, text=True,
+                                           env=dict(env, CODEX_HOME=str(codex_home)), timeout=3)
+            self.assertIn("Plus", full)
+            self.assertNotIn("private", full)
             old = time.time() - 25 * 3600
             os.utime(cached, (old, old))
             self.assertEqual(run().returncode, 1)
