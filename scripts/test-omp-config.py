@@ -141,7 +141,7 @@ class OmpQuotaPolicyTests(unittest.TestCase):
     def test_default_settings_do_not_leak_into_other_profiles(self):
         settings = [
             ("session", "worktreeScope", "directory", "repo"),
-            ("bash", "gitGuard", True, False),
+            ("bash", "gitGuard", False, True),
             ("input", "confirmInterrupt", True, False),
             ("task", "maxIdleAgents", 8, 4),
             ("images", "questionRouting", "active", "auto"),

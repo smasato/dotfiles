@@ -108,7 +108,7 @@
       "codexResets" (dict "autoRedeem5h" "no" "autoRedeemWeekly" "no" "expirySalvage" false)
       "claudeResets" (dict "autoRedeem5h" "no" "autoRedeemWeekly" "no" "autoRedeemFable" "no")
       "session" (dict "worktreeScope" "directory")
-      "bash" (dict "gitGuard" true)
+      "bash" (dict "gitGuard" false)
       "input" (dict "confirmClear" "double" "confirmExit" "double" "confirmInterrupt" true)
       "images" (dict "questionRouting" "active")
       "tools" (dict "approvalKeys" "strict" "textToolCalls" false)
