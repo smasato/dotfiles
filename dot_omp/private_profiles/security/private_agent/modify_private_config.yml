@@ -9,18 +9,22 @@
 {{- $config := fromYaml (includeTemplate "dot_omp/private_agent/modify_private_config.yml" $context) -}}
 {{- /* 通常プロファイル専用の設定は継承せず、後段で security の既存値を取り込む。 */ -}}
 {{- $defaultOnly := dict
-      "tools" "approvalKeys"
-      "session" "worktreeScope"
-      "bash" "gitGuard"
-      "input" "confirmInterrupt"
-      "images" "questionRouting"
-      "display" "toolActivity"
-      "task" "maxIdleAgents" -}}
-{{- range $section, $key := $defaultOnly -}}
+      "tools" (list "approvalKeys")
+      "session" (list "worktreeScope")
+      "bash" (list "gitGuard")
+      "input" (list "confirmInterrupt")
+      "images" (list "questionRouting")
+      "display" (list "toolActivity")
+      "task" (list "maxIdleAgents" "agentMcp" "agentCacheRetentionOverrides") -}}
+{{- range $section, $keys := $defaultOnly -}}
 {{-   $settings := get $config $section -}}
-{{-   $_ = unset $settings $key -}}
-{{-   if not $settings -}}
-{{-     $_ = unset $config $section -}}
+{{-   if kindIs "map" $settings -}}
+{{-     range $key := $keys -}}
+{{-       $_ = unset $settings $key -}}
+{{-     end -}}
+{{-     if not $settings -}}
+{{-       $_ = unset $config $section -}}
+{{-     end -}}
 {{-   end -}}
 {{- end -}}
 {{- range $role := list "task_luna" "task_sol" "task_terra" -}}
@@ -78,9 +82,11 @@
       "codexResets" (dict "autoRedeem5h" "no" "autoRedeemWeekly" "no" "expirySalvage" false)
       "claudeResets" (dict "autoRedeem5h" "no" "autoRedeemWeekly" "no" "autoRedeemFable" "no")
       "input" (dict "confirmClear" "double" "confirmExit" "double")
+      "secrets" (dict "enabled" "on")
       "telemetry" (dict "otlpExportEnabled" false)) -}}
 {{- $_ = unset $config.codexResets "autoRedeem" -}}
 {{- $_ = unset $config.claudeResets "autoRedeem" -}}
 {{- $_ = unset $config.display "showTokenUsage" -}}
 {{- $_ = unset $config.display "showTurnTime" -}}
+{{- $_ = unset $config.tui "completeScrollback" -}}
 {{- toYaml $config | trim -}}

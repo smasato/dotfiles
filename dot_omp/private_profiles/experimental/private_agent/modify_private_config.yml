@@ -98,7 +98,7 @@
       "github" (dict "enabled" true)
       "checkpoint" (dict "enabled" true)
       "security" (dict "enabled" true)
-      "secrets" (dict "enabled" true)
+      "secrets" (dict "enabled" "on")
       "theme" (dict "dark" "dark-catppuccin" "light" "light-catppuccin")
       "symbolPreset" "nerd"
       "composer" (dict "shape" "claude" "tokenRate" true)
@@ -125,4 +125,5 @@
 {{- $_ = unset $config.claudeResets "autoRedeem" -}}
 {{- $_ = unset $config.display "showTokenUsage" -}}
 {{- $_ = unset $config.display "showTurnTime" -}}
+{{- $_ = unset $config.tui "completeScrollback" -}}
 {{- toYaml $config | trim -}}

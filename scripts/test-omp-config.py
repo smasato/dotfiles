@@ -214,6 +214,77 @@ class OmpQuotaPolicyTests(unittest.TestCase):
         self.assertEqual(config["modelRoles"]["task"], "anthropic/claude-haiku-5-5:low")
         self.assertEqual(render(TEMPLATES["default"], config, self.home), config)
 
+    def test_legacy_tui_scrollback_removed_and_secrets_normalized(self):
+        legacy = {
+            "tui": {"imeSafeCursor": True, "completeScrollback": True},
+            "secrets": {"enabled": True},
+        }
+        (self.home / ".omp/agent/config.yml").write_text(json.dumps(legacy))
+        for profile, template in TEMPLATES.items():
+            for current in ({}, legacy, {"secrets": {"enabled": False}}):
+                with self.subTest(profile=profile, current=current):
+                    config = render(template, current, self.home)
+                    self.assertNotIn("completeScrollback", config["tui"])
+                    self.assertTrue(config["tui"]["imeSafeCursor"])
+                    self.assertEqual(config["secrets"]["enabled"], "on")
+                    self.assertEqual(render(template, config, self.home), config)
+
+    def test_default_subagent_mcp_and_cache_retention_do_not_leak(self):
+        expected_mcp = {
+            "sonic": "none",
+            "reviewer": "none",
+            "security-reviewer": "none",
+        }
+        expected_cache = {
+            "pstack-review-anthropic": "short",
+            "reviewer": "short",
+            "security-reviewer": "short",
+            "scout": "short",
+            "sonic": "short",
+        }
+        existing_default = {
+            "task": {
+                "agentMcp": {"reviewer": ["github"], "custom": ["github"]},
+                "agentCacheRetentionOverrides": {"reviewer": "long", "task": "long"},
+            }
+        }
+        default = render(TEMPLATES["default"], existing_default, self.home)
+        self.assertEqual(
+            default["task"]["agentMcp"],
+            {**expected_mcp, "custom": ["github"]},
+        )
+        self.assertEqual(
+            default["task"]["agentCacheRetentionOverrides"],
+            {**expected_cache, "task": "long"},
+        )
+        self.assertEqual(render(TEMPLATES["default"], default, self.home), default)
+
+        (self.home / ".omp/agent/config.yml").write_text(json.dumps(default))
+        other_existing = {
+            "task": {
+                "agentMcp": {"reviewer": ["github"]},
+                "agentCacheRetentionOverrides": {"reviewer": "long"},
+            }
+        }
+        for profile in ("security", "experimental"):
+            for current in ({}, other_existing):
+                with self.subTest(profile=profile, current=current):
+                    config = render(TEMPLATES[profile], current, self.home)
+                    if current:
+                        self.assertEqual(
+                            config["task"]["agentMcp"],
+                            other_existing["task"]["agentMcp"],
+                        )
+                        self.assertEqual(
+                            config["task"]["agentCacheRetentionOverrides"],
+                            other_existing["task"]["agentCacheRetentionOverrides"],
+                        )
+                    else:
+                        self.assertNotIn("agentMcp", config["task"])
+                        self.assertNotIn(
+                            "agentCacheRetentionOverrides", config["task"]
+                        )
+
 
 if __name__ == "__main__":
     unittest.main()

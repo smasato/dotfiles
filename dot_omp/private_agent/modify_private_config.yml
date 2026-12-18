@@ -120,14 +120,14 @@
       "github" (dict "enabled" true)
       "checkpoint" (dict "enabled" true)
       "security" (dict "enabled" true)
-      "secrets" (dict "enabled" true)
+      "secrets" (dict "enabled" "on")
       "theme" (dict "dark" "dark-catppuccin" "light" "light-catppuccin")
       "symbolPreset" "nerd"
       "composer" (dict "shape" "claude" "tokenRate" true)
       "personality" "pragmatic"
       "startup" (dict "quiet" true)
       "showHardwareCursor" true
-      "tui" (dict "imeSafeCursor" true "completeScrollback" true)
+      "tui" (dict "imeSafeCursor" true)
       "statusLine" (dict
         "preset" "custom"
         "leftSegments" (list "model" "mode" "path" "git" "pr")
@@ -155,7 +155,17 @@
           "openai-codex/gpt-6-luna"
           "openai-codex/gpt-6.2-sol"
           "openai-codex/gpt-6.1-terra"
-          "anthropic/claude-mythos-5-2"))
+          "anthropic/claude-mythos-5-2")
+        "agentMcp" (dict
+          "sonic" "none"
+          "reviewer" "none"
+          "security-reviewer" "none")
+        "agentCacheRetentionOverrides" (dict
+          "pstack-review-anthropic" "short"
+          "reviewer" "short"
+          "security-reviewer" "short"
+          "scout" "short"
+          "sonic" "short"))
       "dev" (dict "autoqa" false)
       "gc" (dict "stale" true)
       "telemetry" (dict "otlpExportEnabled" false)
@@ -165,4 +175,5 @@
 {{- $_ = unset $config.claudeResets "autoRedeem" -}}
 {{- $_ = unset $config.display "showTokenUsage" -}}
 {{- $_ = unset $config.display "showTurnTime" -}}
+{{- $_ = unset $config.tui "completeScrollback" -}}
 {{- toYaml $config | trim -}}
