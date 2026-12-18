@@ -285,6 +285,16 @@ class OmpQuotaPolicyTests(unittest.TestCase):
                             "agentCacheRetentionOverrides", config["task"]
                         )
 
+    def test_default_enables_all_stencil_models_without_leaking(self):
+        default = render(TEMPLATES["default"], {}, self.home)
+        self.assertIn("stencil/**", default["enabledModels"])
+        self.assertEqual(render(TEMPLATES["default"], default, self.home), default)
+        (self.home / ".omp/agent/config.yml").write_text(json.dumps(default))
+        for profile in ("security", "experimental"):
+            with self.subTest(profile=profile):
+                config = render(TEMPLATES[profile], {}, self.home)
+                self.assertNotIn("stencil/**", config["enabledModels"])
+
 
 if __name__ == "__main__":
     unittest.main()

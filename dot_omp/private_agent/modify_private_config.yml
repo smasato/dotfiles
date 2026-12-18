@@ -84,7 +84,8 @@
         "anthropic/claude-fable-5-2"
         "anthropic/claude-mythos-5-2"
         "amazon-bedrock/*"
-        "google-ai-ultra/*")
+        "google-ai-ultra/*"
+        "stencil/**")
       "modelRoles" (dict
         "judge" "typesafe/jev-1.14.0"
         "task_luna" "openai-codex/gpt-6-luna"
