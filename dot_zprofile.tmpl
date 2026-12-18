@@ -8,9 +8,6 @@ export PATH="$PATH:{{ output "brew" "--prefix" | trim }}/sbin"
 # Color scheme
 export LS_COLORS=$(vivid generate catppuccin-mocha)
 
-# Amp
-export AMP_SETTINGS_FILE="$HOME/.config/amp/settings.jsonc"
-
 # User local directories
 # .local/bin は先頭に置く: 自作スクリプトで同名コマンドを上書きするため
 # (例: git-sync は git-extras 版が破壊的なので自作版を優先させる)
@@ -23,15 +20,11 @@ export PATH="$PATH:$HOME/dev/bin"
 [ -d {{ output "brew" "--prefix" | trim }}/opt/coreutils ] && export PATH={{ output "brew" "--prefix" | trim }}/opt/coreutils/libexec/gnubin:$PATH
 [ -d {{ output "brew" "--prefix" | trim }}/opt/mysql-client ] && export PATH={{ output "brew" "--prefix" | trim }}/opt/mysql-client/bin:$PATH
 
-# These tools are added to the end of PATH as they supplement existing functionality
+# Append Homebrew curl so the system curl takes precedence
 [ -d {{ output "brew" "--prefix" | trim }}/opt/curl ] && export PATH=$PATH:{{ output "brew" "--prefix" | trim }}/opt/curl/bin
-[ -d {{ output "brew" "--prefix" | trim }}/opt/openssl ] && export PATH=$PATH:{{ output "brew" "--prefix" | trim }}/opt/openssl/bin
 
-# Programming language environments
+# Rust
 [ -d $HOME/.cargo ] && . "$HOME/.cargo/env"
-{{- if lookPath "go" }}
-export PATH=$PATH:{{ output "go" "env" "GOROOT" | trim }}/bin
-{{- end }}
 
 # Development tools PATH
 {{- if lookPath "aqua" }}
