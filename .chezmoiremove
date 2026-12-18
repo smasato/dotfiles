@@ -13,3 +13,10 @@ Library/Application Support/lazygit/config.yml
 .config/raycast/scripts/wcodex2-usage.sh
 .config/raycast/scripts/wcodex3-usage.sh
 .pi
+.local/bin/plannotator
+.local/bin/plannotator-tui
+.agents/skills/plannotator
+.agents/skills/plannotator-annotate
+.agents/skills/plannotator-last
+.agents/skills/plannotator-review
+.agents/skills/plannotator-tui
