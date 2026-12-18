@@ -5,7 +5,7 @@
 {{- /* モデル割り当ては初期値。OMP 内で変更した値を chezmoi apply で戻さない。 */ -}}
 {{- $config := dict
       "providers" dict
-      "setupVersion" 2
+      "setupVersion" 3
       "modelRoles" (dict
         "default" "opencode-go/kimi-k2.7-code:high"
         "smol" "opencode-go/glm-5.3-flash:low"

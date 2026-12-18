@@ -295,6 +295,51 @@ class OmpQuotaPolicyTests(unittest.TestCase):
                 config = render(TEMPLATES[profile], {}, self.home)
                 self.assertNotIn("stencil/**", config["enabledModels"])
 
+    def test_setup_version_defaults_to_three_and_preserves_higher(self):
+        for profile, template in TEMPLATES.items():
+            with self.subTest(profile=profile):
+                fresh = render(template, {}, self.home)
+                self.assertEqual(fresh["setupVersion"], 3)
+                preserved = render(template, {"setupVersion": 4}, self.home)
+                self.assertEqual(preserved["setupVersion"], 4)
+
+    def test_security_migrates_replaced_codex_models_in_existing_config(self):
+        current = {
+            "enabledModels": [
+                "openai-codex/gpt-6.1-sol",
+                "openai-codex/gpt-daybreak-blue-latest",
+                "anthropic/claude-opus-5-5",
+            ],
+            "modelRoles": {
+                "review": "openai-codex/gpt-6.1-sol:high",
+                "security_openai": "openai-codex/gpt-daybreak-blue-latest:medium",
+            },
+            "task": {
+                "perCallModelAllow": [
+                    "openai-codex/gpt-6.1-sol",
+                    "openai-codex/gpt-daybreak-blue-latest",
+                    "openai-codex/gpt-6-luna",
+                ]
+            },
+        }
+        config = render(TEMPLATES["security"], current, self.home)
+        self.assertEqual(config["modelRoles"]["review"], "openai-codex/gpt-6.2-sol:high")
+        self.assertEqual(
+            config["modelRoles"]["security_openai"], "openai-codex/gpt-6.3-astra:medium"
+        )
+        self.assertNotIn("openai-codex/gpt-6.1-sol", config["enabledModels"])
+        self.assertNotIn("openai-codex/gpt-daybreak-blue-latest", config["enabledModels"])
+        self.assertIn("anthropic/claude-opus-5-5", config["enabledModels"])
+        self.assertEqual(
+            config["task"]["perCallModelAllow"],
+            [
+                "openai-codex/gpt-6.2-sol",
+                "openai-codex/gpt-6.3-astra",
+                "openai-codex/gpt-6-luna",
+            ],
+        )
+        self.assertEqual(render(TEMPLATES["security"], config, self.home), config)
+
 
 if __name__ == "__main__":
     unittest.main()

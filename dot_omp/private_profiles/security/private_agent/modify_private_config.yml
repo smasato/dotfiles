@@ -39,8 +39,7 @@
         "openai-codex/gpt-6-astra"
         "anthropic/claude-opus-5-5"
         "openai-codex/gpt-6-sol"
-        "openai-codex/gpt-6-luna"
-        "openai-codex/gpt-daybreak-blue-latest")
+        "openai-codex/gpt-6-luna")
       "modelRoles" (dict
         "default" "devin/glm-5-3-1m:high"
         "task" "devin/glm-5-3-1m:high"
@@ -68,13 +67,41 @@
 {{-   $judgeFallbacks = append $judgeFallbacks (regexReplaceAll $thinkingSuffix $candidate "${2}") -}}
 {{- end -}}
 {{- $_ = set $config.retry.fallbackChains "judge" $judgeFallbacks -}}
-{{- /* 初期モデルと Daybreak Blue 対応モデルを、既存の追加モデルを消さずに維持する。 */ -}}
-{{- $_ = set $config "enabledModels" (concat (get $config "enabledModels" | default list) (get $defaults "enabledModels") | uniq) -}}
+{{- /* 置き換え済みの Codex モデルを security 既存値でも後継へ移す（thinking 指定は維持）。 */ -}}
+{{- $successors := dict
+      "openai-codex/gpt-6.1-sol" "openai-codex/gpt-6.2-sol"
+      "openai-codex/gpt-daybreak-blue-latest" "openai-codex/gpt-6.3-astra"
+-}}
+{{- range $role, $model := $config.modelRoles -}}
+{{-   $id := (splitn ":" 2 $model)._0 -}}
+{{-   if hasKey $successors $id -}}
+{{-     $_ := set $config.modelRoles $role (print (get $successors $id) (trimPrefix $id $model)) -}}
+{{-   end -}}
+{{- end -}}
+{{- $allow := dig "task" "perCallModelAllow" list $config -}}
+{{- if $allow -}}
+{{-   $migratedAllow := list -}}
+{{-   range $model := $allow -}}
+{{-     if hasKey $successors $model -}}
+{{-       $model = get $successors $model -}}
+{{-     end -}}
+{{-     $migratedAllow = append $migratedAllow $model -}}
+{{-   end -}}
+{{-   $_ := set $config.task "perCallModelAllow" ($migratedAllow | uniq) -}}
+{{- end -}}
+{{- /* 初期モデルと既存追加モデルを維持しつつ、置き換え済みモデルを除去する。 */ -}}
+{{- $enabled := list -}}
+{{- range $model := concat (get $config "enabledModels" | default list) (get $defaults "enabledModels") -}}
+{{-   if not (hasKey $successors $model) -}}
+{{-     $enabled = append $enabled $model -}}
+{{-   end -}}
+{{- end -}}
+{{- $_ = set $config "enabledModels" ($enabled | uniq) -}}
 {{- $config = mergeOverwrite $config (dict
       "advisor" (dict "reviewInterval" 3)
       "tools" (dict "textToolCalls" false)
       "display" (dict "usage" .omp.usage)
-      "modelRoles" (dict "security_openai" "openai-codex/gpt-daybreak-blue-latest:medium")
+      "modelRoles" (dict "security_openai" "openai-codex/gpt-6.3-astra:medium")
       "retry" (dict
         "usageAwareFallback" true
         "usageReservePct" 5
