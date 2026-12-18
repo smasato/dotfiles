@@ -51,11 +51,11 @@ defaults write -g ApplePressAndHoldEnabled -bool false
 
 # Dock
 ##
-defaults write com.apple.dock orientation -string right
+defaults write com.apple.dock orientation -string bottom
 ##
 defaults write com.apple.dock launchanim -bool false
 ##
-defaults write com.apple.dock tilesize -int 36
+defaults write com.apple.dock tilesize -int 40
 ##
 defaults write com.apple.dock autohide -bool true
 ##
@@ -72,25 +72,17 @@ killall Dock
 ## 
 defaults write com.apple.screencapture "disable-shadow" -bool "true"
 ## 
-mkdir -p ~/Pictures/Screenshots && defaults write com.apple.screencapture "location" -string "~/Pictures/Screenshots"
+screenshot_dir="$HOME/Pictures/Screenshots"
+mkdir -p "$screenshot_dir"
+defaults write com.apple.screencapture "location" -string "$screenshot_dir"
 killall SystemUIServer
 ## 
 defaults write com.apple.screencapture "show-thumbnail" -bool "false" 
 
-# Disable chime on boot
-sudo nvram StartupMute=%01
-
-#
 defaults write com.apple.systempreferences NSQuitAlwaysKeepsWindows -bool false
 
 # Disable the crash reporter
 defaults write com.apple.CrashReporter DialogType none
 #
-defaults write com.apple.LaunchServices LSQuarantine -bool false
-#
-defaults write com.apple.LaunchServices LSQuarantine -bool false
-#
 defaults write -g AppleShowScrollBars -string Always
-
-open -a "Google Chrome" --args --make-default-browser
 {{- end }}
