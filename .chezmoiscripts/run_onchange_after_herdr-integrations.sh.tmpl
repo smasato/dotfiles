@@ -8,7 +8,7 @@ set -eu
 # session identity, or both.
 # Reruns when this list changes (e.g. when an agent is added below) or when
 # the installed herdr version changes, so hooks never go stale after updates.
-# agents: claude codex omp pi
+# agents: claude codex omp
 # herdr: {{ if lookPath "herdr" }}{{ output "herdr" "--version" | trim }}{{ else }}not installed{{ end }}
 
 # Rebuild PATH from scratch: mise env prepends its tool bin dirs, and dropping
@@ -22,11 +22,10 @@ if ! command -v herdr >/dev/null 2>&1; then
   exit 1
 fi
 
-# Herdr requires the Pi and OMP extension directories to exist beforehand.
+# Herdr requires the OMP extension directory to exist beforehand.
 mkdir -p "${PI_CODING_AGENT_DIR:-${HOME}/.omp/agent}/extensions"
-mkdir -p "${PI_CODING_AGENT_DIR:-${HOME}/.pi/agent}/extensions"
 
-for agent in claude codex omp pi; do
+for agent in claude codex omp; do
   echo "Installing herdr integration: ${agent}"
   herdr integration install "${agent}"
 done
