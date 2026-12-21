@@ -78,7 +78,9 @@
         "devin/gemini-4-argon"
         "devin/gemini-4-neon"
         "devin/glm-5-3-1m"
+        "anthropic/claude-opus-5-6"
         "anthropic/claude-opus-5-5"
+        "anthropic/claude-sonnet-5-6"
         "anthropic/claude-sonnet-5-5"
         "anthropic/claude-haiku-5-5"
         "anthropic/claude-fable-5-2"
@@ -150,6 +152,8 @@
         "showResolvedModelBadge" true
         "perCallModel" "on"
         "perCallModelAllow" (list
+          "anthropic/claude-opus-5-6"
+          "anthropic/claude-sonnet-5-6"
           "anthropic/claude-sonnet-5-5"
           "anthropic/claude-haiku-5-5"
           "openai-codex/gpt-6.3-astra"
