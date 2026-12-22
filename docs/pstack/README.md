@@ -24,8 +24,8 @@ OMP からの呼び出し方、モデル設定、トラブル対処は [OMP で 
 ## ローカルの連携
 
 OMP と Codex は共有ストアから、claude と wclaude は既存の skills シンボリックリンクから読む。
-OMP の `interrogate` は `pstack-review-openai` と `pstack-review-anthropic` を使う。
-モデルは OMP の `review_openai` と `review_anthropic` ロールで管理し、通常の `reviewer` とは分ける。
+OMP の `interrogate` は読み取り専用の `scout` を、呼び出しごとに異なるモデルを指定して使う。
+モデルを指定できないプロファイルでは `reviewer` を使い、異モデルでないことを報告する。
 Claude の `pstack-worker` はモデル継承用、`comment-sicko` は明示的なコメント監査用とする。
 配置やコマンドの前提は `pstack-runtime/references/workspace.md` にまとめる。
 

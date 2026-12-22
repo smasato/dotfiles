@@ -35,7 +35,7 @@ Write one clear paragraph. Reviewers challenge whether the work achieves the int
 
 ## Step 3, Spawn Reviewers
 
-Resolve the native runtime's review-panel into actual available models before spawning. In OMP, follow the [OMP adapter](../pstack-runtime/references/omp.md) for the configured review agents. Use one read-only reviewer per distinct model, preferring different model families. Report the concrete selections before dispatch. When only one model is available, use independent fresh passes and report the loss of model diversity. The role labels are not API model IDs.
+Resolve the native runtime's review-panel into actual available models before spawning. In OMP, follow the [OMP adapter](../pstack-runtime/references/omp.md) for agent and model selection. Use one read-only reviewer per distinct model, preferring different model families. Report the concrete selections before dispatch. When only one model is available, use independent fresh passes and report the loss of model diversity. The role labels are not API model IDs.
 
 If a requested model is rejected, use a supported alternative only within the user's constraints and state the change. If no valid alternative satisfies the request, report that limitation. Fixing configuration or opening a PR is a separate action requiring task scope.
 

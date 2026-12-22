@@ -8,24 +8,24 @@ Shared skills resolve through `skill://<name>`. Tell the user to invoke `/skill:
 
 Dispatch independent work in one `task` batch with shared `context` and per-item `task` and `solutionSpace`. Omit `agent` for the default implementation worker. Use `scout` for read-only research, `sonic` for mechanical work, and a matching specialist when available. A brief must include the verified working directory, revision, writable scope, and expected evidence; a path in the brief does not create isolation.
 
-Resolve model selections from the active `modelRoles`, `task.agentModelOverrides`, and agent definitions. A task-level override wins over agent frontmatter. Role names describe selections, not callable agents; ordinary task dispatch selects an agent rather than passing a model ID.
+Resolve model selections from the active `modelRoles`, `task.agentModelOverrides`, and agent definitions. A task-level override wins over agent frontmatter. Role names describe selections, not callable agents. Ordinary task dispatch selects an agent; pass a per-call `model` only when the task schema offers it and the work needs a specific model.
 
 | pstack work    | OMP selection                                                                                                                            |
 | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
 | `fast`         | `scout` or `sonic`, normally routed through `@smol`                                                                                      |
 | `code`         | Default `task` worker, normally routed through `@task`                                                                                   |
 | `judgment`     | Planning uses `@plan`; review uses `@review` or the review panel below. OMP's lightweight `@judge` role is not the pstack judgment role. |
-| `review-panel` | For read-only review, `pstack-review-openai` and `pstack-review-anthropic`, backed by `@review_openai` and `@review_anthropic`           |
+| `review-panel` | For read-only review, one `scout` per model, each with a per-call `model` from a different family                                        |
 
 ## Independent review
 
-For `interrogate`, resolve both panel agents before dispatch and report their concrete models. Give each the same intent, frozen diff or files, rubric, and code-quality lens. Label them Reviewer A and Reviewer B and submit them together. Keep their findings independent until both finish.
+For `interrogate`, choose two approved models from different families in the task schema's `model` list, and report them before dispatch. Spawn one `scout` per model. An agent with a `task.agentModelOverrides` entry rejects a per-call `model`; `reviewer` is normally pinned to `@review` this way. If per-call models are unavailable or `scout` is pinned, use `reviewer` and report the loss of model diversity. Give each reviewer the same intent, frozen diff or files, rubric, and code-quality lens. Label them Reviewer A and Reviewer B and submit them together. Keep their findings independent until both finish.
 
-The panel agents expose source-reading tools, not shell, editing, or delegation tools. The parent supplies the diff and any runtime evidence. These agents are reviewers, not write-capable `arena` candidates; use available implementation agents for candidates and disclose any model-diversity limitation.
+Tell every reviewer to stay read-only. `scout` has no shell or editing tools, so the parent supplies the diff and any runtime evidence. It cannot serve as a write-capable `arena` candidate; use available implementation agents for candidates and disclose any model-diversity limitation.
 
 After execution, check the actual models in OMP's agent metadata or transcripts, including any fallback. Different agent names, providers, or reasoning levels alone do not establish different model families. If settings collapse the panel to one family, or a reviewer cannot run, report the reduced coverage instead of claiming a multi-family review. Use another available reviewer only within the user's constraints; configuration changes are a separate action.
 
-Model choices live in OMP configuration, not a second pstack model-rules file. The ordinary `reviewer` and its `@review` setting remain independent of this panel. Consult `omp://task-agent-discovery.md` when model precedence or discovery behavior is unclear.
+Model choices live in OMP configuration, not a second pstack model-rules file. Consult `omp://task-agent-discovery.md` when model precedence or discovery behavior is unclear.
 
 ## History
 

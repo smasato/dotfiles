@@ -15,8 +15,6 @@
         "slow" "xai-oauth/grok-4.6:xhigh"
         "advisor" "xai-oauth/grok-4.6:high"
         "review" "opencode-go/glm-5.3:max"
-        "review_openai" "openai-codex/gpt-6-astra:high"
-        "review_anthropic" "anthropic/claude-opus-5-5:high"
         "vision" "xai-oauth/grok-4.6:medium"
         "commit" "opencode-go/glm-5.3-flash:low"
         "zen" "opencode-zen/big-pickle:high")
@@ -126,4 +124,7 @@
 {{- $_ = unset $config.display "showTokenUsage" -}}
 {{- $_ = unset $config.display "showTurnTime" -}}
 {{- $_ = unset $config.tui "completeScrollback" -}}
+{{- /* 削除済みの pstack レビューエージェント用のロールを既存値から取り除く。 */ -}}
+{{- $_ = unset $config.modelRoles "review_openai" -}}
+{{- $_ = unset $config.modelRoles "review_anthropic" -}}
 {{- toYaml $config | trim -}}

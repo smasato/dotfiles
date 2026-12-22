@@ -11,9 +11,7 @@
         "task" "anthropic/claude-fable-5-2:medium"
         "plan" "anthropic/claude-fable-5-2:high"
         "slow" "openai-codex/gpt-6.3-astra:xhigh"
-        "review" "openai-codex/gpt-6.3-astra:high"
-        "review_openai" "openai-codex/gpt-6.3-astra:high"
-        "review_anthropic" "anthropic/claude-fable-5-2:high")
+        "review" "openai-codex/gpt-6.3-astra:high")
       "advisor" (dict "enabled" true)
       "task" (dict
         "agentModelOverrides" (dict
@@ -166,7 +164,6 @@
           "reviewer" "none"
           "security-reviewer" "none")
         "agentCacheRetentionOverrides" (dict
-          "pstack-review-anthropic" "short"
           "reviewer" "short"
           "security-reviewer" "short"
           "scout" "short"
@@ -181,4 +178,8 @@
 {{- $_ = unset $config.display "showTokenUsage" -}}
 {{- $_ = unset $config.display "showTurnTime" -}}
 {{- $_ = unset $config.tui "completeScrollback" -}}
+{{- /* 削除済みの pstack レビューエージェント用の設定を既存値から取り除く。 */ -}}
+{{- $_ = unset $config.modelRoles "review_openai" -}}
+{{- $_ = unset $config.modelRoles "review_anthropic" -}}
+{{- $_ = unset $config.task.agentCacheRetentionOverrides "pstack-review-anthropic" -}}
 {{- toYaml $config | trim -}}

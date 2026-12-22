@@ -116,4 +116,7 @@
 {{- $_ = unset $config.display "showTokenUsage" -}}
 {{- $_ = unset $config.display "showTurnTime" -}}
 {{- $_ = unset $config.tui "completeScrollback" -}}
+{{- /* 削除済みの pstack レビューエージェント用のロールを既存値から取り除く。 */ -}}
+{{- $_ = unset $config.modelRoles "review_openai" -}}
+{{- $_ = unset $config.modelRoles "review_anthropic" -}}
 {{- toYaml $config | trim -}}

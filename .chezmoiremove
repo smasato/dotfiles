@@ -9,6 +9,8 @@ Library/Application Support/lazygit/config.yml
 .agents/skills/resolving-merge-conflicts
 .omp/agent/agents/browser-verifier.md
 .omp/agent/agents/check-runner.md
+.omp/agent/agents/pstack-review-anthropic.md
+.omp/agent/agents/pstack-review-openai.md
 .config/raycast/scripts/wcodex1-usage.sh
 .config/raycast/scripts/wcodex2-usage.sh
 .config/raycast/scripts/wcodex3-usage.sh

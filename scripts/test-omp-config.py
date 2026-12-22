@@ -236,7 +236,6 @@ class OmpQuotaPolicyTests(unittest.TestCase):
             "security-reviewer": "none",
         }
         expected_cache = {
-            "pstack-review-anthropic": "short",
             "reviewer": "short",
             "security-reviewer": "short",
             "scout": "short",
