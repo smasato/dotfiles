@@ -8,6 +8,7 @@
 | `devin`   | 全環境     | API キー (Bearer) | macOS Keychain（`devin-mcp`、`devin-mcp-org-id`） |
 | `datadog` | 仕事用のみ | OAuth             | omp の認証ストア（`~/.omp/agent/agent.db`）       |
 | `linear`  | 全環境     | OAuth             | omp の認証ストア（`~/.omp/agent/agent.db`）       |
+| `notion`  | 全環境     | OAuth             | omp の認証ストア（`~/.omp/agent/agent.db`）       |
 
 `datadog` は `{{ if .work }}` で囲んであり、`.work = true` の環境にだけ配置される。
 
@@ -45,9 +46,9 @@ security find-generic-password -s devin-mcp -w >/dev/null && echo ok
 omp は成功したコマンドの結果をプロセス内でキャッシュする。
 起動中の omp に新しいキーを使わせるには、`/mcp reconnect devin` を実行するか omp を再起動する。
 
-## Datadog と Linear の OAuth
+## Datadog、Linear、Notion の OAuth
 
-`datadog` と `linear` は `mcp.json` に URL だけを書いている。
+`datadog`、`linear`、`notion` は `mcp.json` に URL だけを書いている。
 OAuth の認証情報は、プロファイルとサーバー URL ごとに omp の認証ストアへ保存される
 （`mcp_oauth:profile:<profile>:<url>`）。`mcp.json` には書き込まれない。
 
@@ -56,6 +57,7 @@ OAuth の認証情報は、プロファイルとサーバー URL ごとに omp �
 ```text
 /mcp reauth datadog
 /mcp reauth linear
+/mcp reauth notion
 ```
 
 ブラウザで認可すると認証ストアに保存される。

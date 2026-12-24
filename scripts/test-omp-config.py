@@ -14,7 +14,9 @@ TEMPLATES = {
     "security": "dot_omp/private_profiles/security/private_agent/modify_private_config.yml",
 }
 # The default profile enforces its fallback chains; the others keep existing ones.
-ENFORCED_DEFAULT_CHAIN = {"default": ["anthropic/claude-opus-5-5:high"]}
+ENFORCED_DEFAULT_CHAIN = {
+    "default": ["anthropic/claude-opus-5-5:high", "openai-codex/gpt-6.2-sol:high"]
+}
 
 
 def render(template, current, home):
@@ -144,10 +146,13 @@ class OmpQuotaPolicyTests(unittest.TestCase):
             ("bash", "gitGuard", False, True),
             ("input", "confirmInterrupt", True, False),
             ("task", "maxIdleAgents", 8, 4),
+            ("task", "capEffortAtParent", False, True),
             ("images", "questionRouting", "active", "auto"),
             ("display", "toolActivity", "concise", "hidden"),
         ]
-        existing = {section: {key: other} for section, key, _, other in settings}
+        existing = {}
+        for section, key, _, other in settings:
+            existing.setdefault(section, {})[key] = other
         default = render(TEMPLATES["default"], existing, self.home)
         (self.home / ".omp/agent/config.yml").write_text(json.dumps(default))
         for section, key, expected, _ in settings:

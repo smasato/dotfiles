@@ -15,7 +15,7 @@
       "input" (list "confirmInterrupt")
       "images" (list "questionRouting")
       "display" (list "toolActivity")
-      "task" (list "maxIdleAgents" "agentMcp" "agentCacheRetentionOverrides") -}}
+      "task" (list "maxIdleAgents" "capEffortAtParent" "agentMcp" "agentCacheRetentionOverrides") -}}
 {{- range $section, $keys := $defaultOnly -}}
 {{-   $settings := get $config $section -}}
 {{-   if kindIs "map" $settings -}}
@@ -27,6 +27,7 @@
 {{-     end -}}
 {{-   end -}}
 {{- end -}}
+{{- $_ = unset $config "thinkingTitles" -}}
 {{- range $role := list "task_luna" "task_sol" "task_terra" -}}
 {{-   $_ = unset $config.modelRoles $role -}}
 {{- end -}}
@@ -69,6 +70,7 @@
 {{- $_ = set $config.retry.fallbackChains "judge" $judgeFallbacks -}}
 {{- /* 置き換え済みの Codex モデルを security 既存値でも後継へ移す（thinking 指定は維持）。 */ -}}
 {{- $successors := dict
+      "openai-codex/gpt-6.2-astra" "openai-codex/gpt-6.3-astra"
       "openai-codex/gpt-6.1-sol" "openai-codex/gpt-6.2-sol"
       "openai-codex/gpt-daybreak-blue-latest" "openai-codex/gpt-6.3-astra"
 -}}
