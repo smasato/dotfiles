@@ -109,7 +109,6 @@ packages:
       base:
         - 1password
         - 1password-cli
-        - arc
         - atok
         - betterdisplay
         - chatgpt
