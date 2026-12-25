@@ -1,0 +1,50 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- /* Tern adds session-specific widgets at runtime, so keep the existing widgets
+and use the list below only when the key is missing. Other settings are managed here. */ -}}
+{{- $cur := dict -}}
+{{- if .chezmoi.stdin }}{{ $cur = fromJson .chezmoi.stdin }}{{ end -}}
+{{- $widgets := list
+  (dict "id" "cwd")
+  (dict "id" "git")
+  (dict "id" "run")
+  (dict "id" "spacer")
+  (dict "id" "agents")
+  (dict "id" "usage:anthropic" "style" "bar")
+  (dict "id" "usage:openai-codex" "style" "bar")
+  (dict "id" "spacer")
+-}}
+{{- if hasKey $cur "widgets" }}{{ $widgets = get $cur "widgets" }}{{ end -}}
+{{- $settings := printf `{
+  "theme": "Dark",
+  "copy_on_select": true,
+  "cursor": {
+    "smooth_blink": true
+  },
+  "ripples": "full",
+  "link_target": "Browser",
+  "layout": "Float",
+  "font_family": "UDEV Gothic NF",
+  "code_font": "UDEV Gothic NF",
+  "tabs": "Vertical",
+  "tabs_resizable": true,
+  "global_tab_numbers": true,
+  "system_traffic_lights": false,
+  "unfocused_dim": 0,
+  "widgets": %s,
+  "tmux_status": false,
+  "material": "Glass",
+  "opacity": 65,
+  "blur": 24,
+  "keep_composer_open": true,
+  "chat_width": "Wide",
+  "crash_reports": false,
+  "msaa": "2x",
+  "agents": {
+    "auto_acp": true
+  }
+}` ($widgets | toPrettyJson | trim | replace "\n" "\n  ") -}}
+{{- if deepEqual $cur (fromJson $settings) -}}
+{{- .chezmoi.stdin -}}
+{{- else -}}
+{{- $settings }}
+{{ end -}}

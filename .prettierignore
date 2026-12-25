@@ -1,9 +1,9 @@
 .vscode/settings.json
 dot_config/private_karabiner/private_karabiner.json
 private_dot_fx/modify_private_settings.json
+private_Library/private_Application Support/private_Tern/modify_settings.json
 dot_codex/modify_hooks.json
 dot_claude_work/
 dot_omp/private_agent/modify_private_config.yml
 dot_omp/private_profiles/experimental/private_agent/modify_private_config.yml
 dot_omp/private_profiles/security/private_agent/modify_private_config.yml
-private_Library/private_Application Support/private_Tern/settings.json
