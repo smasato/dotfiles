@@ -1,6 +1,7 @@
 {{- /* chezmoi:modify-template */ -}}
-{{- /* Tern adds session-specific widgets at runtime, so keep the existing widgets
-and use the list below only when the key is missing. Other settings are managed here. */ -}}
+{{- /* The settings below override the existing values. Keys not listed here, such as those
+changed in Tern's settings window, are kept. Tern adds session-specific widgets at runtime,
+so the widget list applies only when the key is missing. */ -}}
 {{- $cur := dict -}}
 {{- if .chezmoi.stdin }}{{ $cur = fromJson .chezmoi.stdin }}{{ end -}}
 {{- $widgets := list
@@ -13,8 +14,7 @@ and use the list below only when the key is missing. Other settings are managed 
   (dict "id" "usage:openai-codex" "style" "bar")
   (dict "id" "spacer")
 -}}
-{{- if hasKey $cur "widgets" }}{{ $widgets = get $cur "widgets" }}{{ end -}}
-{{- $settings := printf `{
+{{- $managed := fromJson `{
   "theme": "Dark",
   "copy_on_select": true,
   "cursor": {
@@ -28,23 +28,30 @@ and use the list below only when the key is missing. Other settings are managed 
   "tabs": "Vertical",
   "tabs_resizable": true,
   "global_tab_numbers": true,
+  "tab_activity": true,
   "system_traffic_lights": false,
   "unfocused_dim": 0,
-  "widgets": %s,
   "tmux_status": false,
   "material": "Glass",
   "opacity": 65,
   "blur": 24,
   "keep_composer_open": true,
   "chat_width": "Wide",
+  "surface_fold_finished": true,
   "crash_reports": false,
   "msaa": "2x",
   "agents": {
-    "auto_acp": true
+    "auto_acp": true,
+    "sound_in_front": true
+  },
+  "keybinds": {
+    "ctrl+tab": ["browser.next_tab", "sqlite.execute.next_tab", "next_tab"],
+    "ctrl+shift+tab": ["browser.previous_tab", "previous_tab"]
   }
-}` ($widgets | toPrettyJson | trim | replace "\n" "\n  ") -}}
-{{- if deepEqual $cur (fromJson $settings) -}}
+}` -}}
+{{- $settings := mergeOverwrite (dict "widgets" $widgets) (deepCopy $cur) $managed -}}
+{{- if deepEqual $cur $settings -}}
 {{- .chezmoi.stdin -}}
 {{- else -}}
-{{- $settings }}
+{{- $settings | toPrettyJson -}}
 {{ end -}}
