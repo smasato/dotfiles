@@ -25,9 +25,9 @@ prefer the wt equivalent.
 ## Existing remote branches
 
 To open an existing remote branch, use `wt switch origin/<branch>`; fetch that
-remote first if its tracking ref is missing. Herdr's picker accepts the same
-remote-qualified name. Reserve `--create` for a new branch: it starts at `--base`
-or the default branch even when a same-named remote branch exists.
+remote first if its tracking ref is missing. Reserve `--create` for a new branch:
+it starts at `--base` or the default branch even when a same-named remote branch
+exists.
 
 With v0.76+, `wt switch --create foo --base origin/foo` tracks `origin/foo`,
 while `--create bar --base origin/foo` has no upstream. The global sync hook

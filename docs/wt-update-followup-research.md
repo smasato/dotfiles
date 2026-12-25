@@ -1,5 +1,7 @@
 # Worktrunk 改善候補の再調査
 
+> 2026-12-25 追記: Worktrunk と Herdr の連携（hook、`herdr-worktrees`、ピッカー、削除 popup）と、lazygit / file viewer の Herdr プラグインは廃止した。以下の Herdr 連携に関する記述は当時の記録。
+
 実施状況: 2026-09-12 に、優先順リストの **1 / 2 / 4 / 5 / 6 / 7 / 10** を実施した。
 PR の upstream・リポジトリ・HEAD 照合、共通検証の `config show`、hook ログの復旧手順、
 CLI による各 home の plugin 確認、Codex plugin の導入、監査の MARKER 列、Herdr popup を追加した。
@@ -41,8 +43,8 @@ Herdr の `server reload-config` は diagnostics なしの `applied` を返し�
 | Claude plugin 更新                                        | 実施済み。標準 home は毎回 apply 時に更新         | [更新スクリプト](../.chezmoiscripts/run_after_04-claude-worktrunk.sh.tmpl)。実キャッシュは `b611d86e8eff` |
 | remote 操作・schema 2・for-each / eval の説明             | 反映済み                                          | [運用メモ](wt.md)、[操作スキル](../dot_agents/skills/wt-worktree-ops/SKILL.md)                            |
 | prune の監査列・snapshot 共通化・取得失敗の保留・Herdr 列 | 実装済み                                          | [監査スクリプト](../dot_agents/skills/poteto-mode/scripts/executable_worktree-audit.sh)                   |
-| Herdr の排他・途中再開・ID を照合する遅延 close           | 実装済み。手動復旧コマンドも追加済み              | [worktree.py](../dot_config/herdr/scripts/worktree.py)、[運用メモ](wt.md)                                 |
-| 共通検証・Herdr plugin 更新の検証と記録                   | 実装済み。ただし `config show` の自動実行は未実装 | [check-worktrunk.py](../scripts/check-worktrunk.py)、[更新タスク](../scripts/update-herdr-plugins.py)     |
+| Herdr の排他・途中再開・ID を照合する遅延 close           | 実装済み。手動復旧コマンドも追加済み              | `worktree.py`（廃止）、[運用メモ](wt.md)                                                                  |
+| 共通検証・Herdr plugin 更新の検証と記録                   | 実装済み。ただし `config show` の自動実行は未実装 | [check-worktrunk.py](../scripts/check-worktrunk.py)、更新タスク（廃止）                                   |
 | Codex activity marker                                     | 未導入                                            | 管理元の４つの config と現環境の `~/.codex/config.toml` に登録なし                                        |
 | Herdr remove / merge キー                                 | 未導入。任意の操作追加                            | [キー設定](../dot_config/herdr/config.toml.tmpl) は `worktrunk.open` / `open-current` のみ                |
 | copy-ignored                                              | 未導入。プロジェクトごとの採用候補                | [Worktrunk 設定](../dot_config/worktrunk/config.toml) にコピー hook なし                                  |

@@ -5,5 +5,5 @@ git:
   diffRenderers:
     - colorArg: always
       # side-by-side is enabled globally in ~/.gitconfig but is too cramped in
-      # lazygit's half-width pane, so disable it here.
+      # lazygit's diff panel, so disable it here.
       command: delta --dark --paging=never --side-by-side=false

@@ -82,7 +82,7 @@ herdr machine list
 
 表示テーマとキーバインドはローカルクライアントの設定を使うため、worker 側の Frappé 設定だけでは
 統合ウィンドウの色は切り替わらない。実行先はサイドバーのマシン名とタブ右端の hostname で確認する。
-worktrunk、hunk、lazygit などのコマンドとプラグインは実行先にもインストールしておく。
+hunk などのコマンドは実行先にもインストールしておく。
 UI でマシンを切り替えても、既存ペイン内の `herdr` CLI の接続先は変わらない。
 
 同じサーバーに複数クライアントを接続して、別々のタブを表示できる。
@@ -96,7 +96,6 @@ UI でマシンを切り替えても、既存ペイン内の `herdr` CLI の接�
 離席・ウィンドウを閉じる際は `prefix+q` でデタッチするとペイン内の処理が継続する。
 
 子 worktree が開いている親ワークスペースを CLI で閉じるには明示的な `--group` が必要になった。
-通常の `wt remove` 後の hook は該当する子だけを閉じるため、`--group` は付けない。
 
 仕様の参照先: [v0.9.0 リリース](https://github.com/herdrdev/herdr/releases/tag/v0.9.0)、
 [マシン接続](https://github.com/herdrdev/herdr/blob/v0.9.0/docs/next/website/src/content/docs/connecting-machines.mdx)、
@@ -144,58 +143,11 @@ herdr デフォルトでは未割り当てのアクションに独自キーを�
 | ---------- | ----------------------------------------------------------------------------------------------------------------------- |
 | `prefix+t` | scratch シェル（`zsh -l`）を popup で開く。タブレイアウトを変えないセッションモーダル、幅・高さ 80%。シェル終了で閉じる |
 
-### worktrunk / ファイルビューア
+### worktree
 
-| キー             | 動作                                                                                          |
-| ---------------- | --------------------------------------------------------------------------------------------- |
-| `prefix+shift+g` | worktree ピッカーを popup で開く。新規作成の起点はデフォルトブランチ（`worktrunk.open`）      |
-| `prefix+shift+c` | worktree ピッカーを popup で開く。新規作成の起点は現在のブランチ（`worktrunk.open-current`）  |
-| `prefix+alt+x`   | 削除 popup で worktree を選び、ブランチ名・パスを確認して削除（`scripts/worktree-remove.sh`） |
-| `prefix+f`       | ファイルビューアを開く（`herdr-file-viewer.open-file-viewer`）                                |
-
-組み込みの worktree 作成（`new_worktree`）は無効化し、worktrunk ピッカーに置き換えている。
-popup は幅 80%・高さ 70%。既存レイアウトを縮めずに表示し、選択せずに Esc で閉じられる。
-`plugins/config/worktrunk/config.toml` はピッカー起動ごとに読み込まれる。
-削除 popup も幅 80%・高さ 70%。primary と detached を除き、現在の worktree も選べる。
-選択後の `Remove? [y/N]` で肯定した場合だけ `wt remove --foreground` を実行する。
-未コミット変更があれば拒否し、失敗時はエラーを表示して Enter を待つ。
-ignored ファイルは削除され、未統合ブランチは保持される。成功後は既存 hook が close を予約する。
-merge キーは追加していない。
-
-キーバインドではないが、`wt` で worktree へ switch すると post-switch hook（`scripts/worktree-open.sh`）が
-共通実装の `scripts/worktree.py` を呼び、worktree を Herdr で開く。初回は素のワークスペースをレイアウトする:
-タブ 1 = 「左: シェル / 右: ファイルビューア」の split、タブ 2 = lazygit、
-タブ 3 = 「左: シェル / 右: yazi」の split（タブラベル "yazi"）。
-hunk diff タブは自動では作らず、必要なときに `scripts/hunk-diff.sh` のキーバインドで開く。
-hook はフォーカスを動かさない。ピッカー（`prefix+shift+g` / `prefix+shift+c`）から開いたときは
-ピッカー側がフォーカスする。
-ソケット・worktree ごとのロックと進捗保存で並行実行を直列化する。
-作成結果は API が返す ID で保存し、作成応答が不明な場合は確認待ちにする。
-タブ名変更などの再実行可能な処理は次の switch で再開する。
-完成後の独自変更は保ち、閉じたタブを作り直さない。作成結果や yazi 起動の成否を特定できない場合は
-自動再実行を止める。`herdr-worktrees status [path] --json` で保存済みの状態・ID・エラーを確認できる。
-`herdr-worktrees resume <path>` で再開し、作成結果の確認には `--adopt-pane <id>` / `--retry-pending`、
-yazi の確認には `--yazi-running` / `--retry-yazi` を指定する。
-`wt remove` 時は pre-remove hook が `scripts/worktree-close.sh capture` で削除前の ID を保存する。
-post-remove hook の `queue-close` が pueue で 5 秒後の close を予約する。
-同じソケット・ワークスペース・端末であることと、checkout パスが存在しないことを再確認するため、
-同じパスを作り直した場合は閉じない。pueued のプロセスグループで走るので、
-`wt remove` 自身のバックグラウンド掃除を巻き添えにしない。
-close の予約・実行失敗は `herdr-worktrees retry-close <path>` で再試行できる。
-プラグインだけを更新する場合は dotfiles で `mise run update-herdr-plugins` を使う。
-更新前後の検証とバージョン記録を含む。詳細は [Worktrunk の構成](wt.md) を参照。
-
-### lazygit
-
-| キー             | 動作                                                                                                                                          |
-| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| `prefix+shift+l` | lazygit を split で開く（`herdr-lazygit.open`）                                                                                               |
-| `prefix+alt+l`   | lazygit をタブで開く（`scripts/lazygit-tab.sh`）。タブラベルを "lazygit" に固定。lazygit タブにいる状態でもう一度押すと、直前にいたタブへ戻る |
-
-`scripts/lazygit-tab.sh` と `scripts/hunk-diff.sh` はキーを押した時点のペイン、タブ、cwd を使うため、
-コマンド起動前に別のペインへ移動しても対象は変わらない。
-lazygit の改名対象はそのワークスペース内に限定し、戻り先はソケット・サーバーの識別情報と
-ワークスペース ID ごとに保存する。戻る直前にもタブの所属を確認し、記録が無効なら同じワークスペースの別タブへ戻る。
+組み込みの worktree 作成（`new_worktree`）は無効化している。
+worktree は [`wt` CLI](wt.md) で管理し、Herdr のワークスペースとは連動しない。
+`wt switch` でワークスペースは開かず、`wt remove` でも閉じない。
 
 ### hunk diff（`scripts/hunk-diff.sh`）
 
@@ -203,6 +155,7 @@ lazygit の改名対象はそのワークスペース内に限定し、戻り先
 
 タブ版は、表示中のタブが同じ diff モードの hunk ペイン1つだけなら閉じる。
 別モードのタブ、別タブにある hunk、ほかのペインを追加したタブは閉じず、新しいタブで開く。
+キーを押した時点のペイン、タブ、cwd を使うため、コマンド起動前に別のペインへ移動しても対象は変わらない。
 
 | キー             | diff 対象                                                         | 開き方   |
 | ---------------- | ----------------------------------------------------------------- | -------- |

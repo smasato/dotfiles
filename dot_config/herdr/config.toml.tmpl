@@ -82,7 +82,7 @@ prefix = "ctrl+f"
 # workspace_picker = "prefix+w"
 # goto = "prefix+g"
 # new_workspace = "prefix+shift+n"
-# built-in worktree creation is replaced by the worktrunk plugin picker (see [[keys.command]] below)
+# built-in worktree creation is disabled; worktrees are managed with the wt CLI
 new_worktree = ""
 # open_worktree = ""    # optional, unset by default
 # remove_worktree = ""  # optional, unset by default; opens confirmation
@@ -160,45 +160,6 @@ command = "zsh -l"
 description = "open scratch shell"
 width = "80%"
 height = "80%"
-
-[[keys.command]]
-key = "prefix+shift+g"
-type = "plugin_action"
-command = "worktrunk.open"
-description = "Worktree: switch / create from default branch"
-
-[[keys.command]]
-key = "prefix+shift+c"
-type = "plugin_action"
-command = "worktrunk.open-current"
-description = "Worktree: switch / create from current branch"
-
-[[keys.command]]
-key = "prefix+alt+x"
-type = "popup"
-command = "bash ~/.config/herdr/scripts/worktree-remove.sh"
-description = "Worktree: confirm and remove"
-width = "80%"
-height = "70%"
-
-[[keys.command]]
-key = "prefix+f"
-type = "plugin_action"
-command = "herdr-file-viewer.open-file-viewer"
-description = "open file viewer"
-
-[[keys.command]]
-key = "prefix+shift+l"
-type = "plugin_action"
-command = "herdr-lazygit.open"
-description = "open lazygit (split)"
-
-# Wraps herdr-lazygit.open-tab to pin the tab label to "lazygit".
-[[keys.command]]
-key = "prefix+alt+l"
-type = "shell"
-command = "bash ~/.config/herdr/scripts/lazygit-tab.sh"
-description = "open lazygit (tab)"
 
 # hunk diffs: d = worktree, shift+s = staged, shift+b = branch; alt = tab.
 [[keys.command]]

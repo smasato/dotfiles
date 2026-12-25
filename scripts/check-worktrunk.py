@@ -9,14 +9,8 @@ sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parents[1]
 subprocess.run(["wt", "--config", str(ROOT / "dot_config/worktrunk/config.toml"),
                 "config", "show"], check=True, cwd=ROOT, stdout=subprocess.DEVNULL)
-scripts = sorted(ROOT.glob("dot_config/herdr/scripts/*worktree*.sh"))
-scripts.extend(ROOT / path for path in (
-    "dot_config/herdr/scripts/executable_lazygit-tab.sh",
-    "dot_config/herdr/scripts/executable_update-plugins.sh",
-    "dot_local/bin/executable_herdr-worktrees",
-))
-scripts.append(ROOT / "dot_agents/skills/poteto-mode/scripts/executable_worktree-audit.sh")
-subprocess.run(["shellcheck", *map(str, scripts)], check=True)
+subprocess.run(["shellcheck", str(ROOT / "dot_agents/skills/poteto-mode/scripts/executable_worktree-audit.sh")],
+               check=True)
 suite = unittest.TestSuite()
 for pattern in ("test-worktrunk*.py", "test-worktree-audit.py", "test-codex-config.py"):
     for path in sorted((ROOT / "scripts").glob(pattern)):

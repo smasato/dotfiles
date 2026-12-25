@@ -3,7 +3,8 @@
 
 set -eu
 
-# Install herdr integrations for the AI coding agents used in this environment.
+# Install herdr integrations for the AI coding agents used in this environment
+# and refresh the herdr agent skill from the installed binary.
 # Depending on the agent, integrations report lifecycle state, resumable
 # session identity, or both.
 # Reruns when this list changes (e.g. when an agent is added below) or when
@@ -29,4 +30,15 @@ for agent in claude codex omp; do
   echo "Installing herdr integration: ${agent}"
   herdr integration install "${agent}"
 done
+
+echo "Writing skill: herdr"
+skill="$(herdr --skill)"
+if [[ ! $skill =~ [^[:space:]] ]]; then
+  echo "Refusing to replace the herdr skill with empty output" >&2
+  exit 1
+fi
+skill_dir="${HOME}/.agents/skills/herdr"
+mkdir -p "${skill_dir}"
+printf '%s\n' "${skill}" >"${skill_dir}/.SKILL.md.update"
+mv -f "${skill_dir}/.SKILL.md.update" "${skill_dir}/SKILL.md"
 {{- end }}

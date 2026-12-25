@@ -59,8 +59,7 @@ class StartTests(unittest.TestCase):
 
     def wt(self, *args, cwd=None, check=True, overrides=(), env=None):
         settings = [f'worktree-path = {json.dumps(str(self.root / "{{ branch }}"))}',
-                    'pre-switch.fetch=""', 'post-switch.herdr=""',
-                    'pre-remove.herdr=""', 'post-remove.herdr=""', *overrides]
+                    'pre-switch.fetch=""', *overrides]
         command = [WT, "--config", str(CONFIG)]
         for setting in settings:
             command.extend(["--config-set", setting])
@@ -109,7 +108,7 @@ class StartTests(unittest.TestCase):
         sentinel = self.root / "post-switch-ran"
         result = self.wt("switch", "--create", "failure", "--base", "main", "--no-cd", "--yes",
                          check=False, env=dict(self.env, PATH=f"{bindir}:{self.env['PATH']}"),
-                         overrides=[f'post-switch.herdr = {json.dumps("touch " + str(sentinel))}'])
+                         overrides=[f'post-switch.sentinel = {json.dumps("touch " + str(sentinel))}'])
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("copy I/O failure", result.stdout + result.stderr)
         self.assertTrue((self.root / "failure/.git").is_file())
