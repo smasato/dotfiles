@@ -124,7 +124,10 @@
       "secrets" (dict "enabled" "on")
       "theme" (dict "dark" "dark-catppuccin" "light" "light-catppuccin")
       "symbolPreset" "nerd"
-      "composer" (dict "shape" "claude" "tokenRate" true)
+      "composer" (dict
+        "shape" "claude"
+        "tokenRate" true
+        "bar" (list "mode" "path" "git" "pr" "cache" "cache_hit" "collab" "stream" "cost"))
       "personality" "pragmatic"
       "thinkingTitles" true
       "startup" (dict "quiet" true)
