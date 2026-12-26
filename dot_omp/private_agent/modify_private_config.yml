@@ -165,6 +165,7 @@
           "openai-codex/gpt-6.1-terra"
           "anthropic/claude-mythos-5-2")
         "agentMcp" (dict
+          "scout" "none"
           "sonic" "none"
           "reviewer" "none"
           "security-reviewer" "none")

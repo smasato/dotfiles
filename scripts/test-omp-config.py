@@ -236,6 +236,7 @@ class OmpQuotaPolicyTests(unittest.TestCase):
 
     def test_default_subagent_mcp_and_cache_retention_do_not_leak(self):
         expected_mcp = {
+            "scout": "none",
             "sonic": "none",
             "reviewer": "none",
             "security-reviewer": "none",

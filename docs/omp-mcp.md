@@ -63,6 +63,17 @@ OAuth の認証情報は、プロファイルとサーバー URL ごとに omp �
 ブラウザで認可すると認証ストアに保存される。
 `/mcp reauth` は URL だけを書いたサーバー定義を書き換えないため、chezmoi との差分は出ない。
 
+## サブエージェントへの公開範囲
+
+既定プロファイルでは、`scout`、`sonic`、`reviewer`、`security-reviewer` に MCP サーバーを渡さない
+（`dot_omp/private_agent/modify_private_config.yml` の `task.agentMcp`）。
+MCP を使う調査は、メインのエージェントか既定の `task` エージェントで行う。
+
+omp はツール数が `mcp.namespaceThreshold`（既定 12）を超えるサーバーを 1 つのコマンドにまとめるが、
+これは `bash` か `eval` を持つエージェントに限られる。
+どちらも持たない `scout` には全ツールの定義がそのまま渡り、927 件で入力が 100 万トークンの上限を超えた。
+`bash` も `eval` も持たないエージェントを追加するときは、`task.agentMcp` にも必ず追加する。
+
 ## プロファイル
 
 omp のプロファイルは、ほかのプロファイルの `mcp.json` を読まない。

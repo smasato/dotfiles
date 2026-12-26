@@ -6,7 +6,7 @@ Read this reference when a workflow needs OMP delegation, model selection, histo
 
 Shared skills resolve through `skill://<name>`. Tell the user to invoke `/skill:<name>`; hidden, explicitly invoked skills remain reachable through this command. Use the current tool schema rather than another host's argument names.
 
-Dispatch independent work in one `task` batch with shared `context` and per-item `task` and `solutionSpace`. Omit `agent` for the default implementation worker. Use `scout` for read-only research, `sonic` for mechanical work, and a matching specialist when available. A brief must include the verified working directory, revision, writable scope, and expected evidence; a path in the brief does not create isolation.
+Dispatch independent work in one `task` batch with shared `context` and per-item `task` and `solutionSpace`. Omit `agent` for the default implementation worker. Use `scout` for read-only research, `sonic` for mechanical work, and a matching specialist when available. When research needs an MCP server, use the default worker with a read-only brief: `task.agentMcp` cuts `scout`, `sonic`, and the reviewers off from every server. A brief must include the verified working directory, revision, writable scope, and expected evidence; a path in the brief does not create isolation.
 
 Resolve model selections from the active `modelRoles`, `task.agentModelOverrides`, and agent definitions. A task-level override wins over agent frontmatter. Role names describe selections, not callable agents. Ordinary task dispatch selects an agent; pass a per-call `model` only when the task schema offers it and the work needs a specific model.
 
